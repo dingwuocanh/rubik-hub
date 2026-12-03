@@ -63,10 +63,17 @@
 
     .addon-studio-shell {
       background:
-        linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.72) 22%, rgba(10, 14, 23, 0.92) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.36);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.12), 0 20px 46px rgba(0, 0, 0, 0.55), 0 0 32px rgba(16, 185, 129, 0.14);
+        linear-gradient(180deg, rgba(16, 185, 129, 0.11) 0%, rgba(15, 23, 42, 0.78) 24%, rgba(8, 12, 20, 0.95) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.16), 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 38px rgba(16, 185, 129, 0.18);
       border-radius: 20px;
+    }
+
+    .nav-3d-pill {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.24), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.24);
     }
 
     .addon-badge {
@@ -121,8 +128,8 @@
       border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 0.82rem;
-      padding: 0.45rem 0.25rem;
+      font-size: 0.78rem;
+      padding: 0.4rem 0.2rem;
       transition: all 0.12s ease;
     }
 
@@ -189,7 +196,6 @@
       height: 100%;
     }
 
-    /* Tùy chỉnh thanh cuộn danh sách lần giải */
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -209,7 +215,6 @@
     <header class="panel-glass px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <!-- Biểu tượng khối Rubik 3D phát sáng vector -->
           <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_16px_rgba(52,211,153,0.3)]">
             <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" />
@@ -242,9 +247,14 @@
           <span>3. Giải Nhanh &amp; Timer</span>
         </button>
       </nav>
+      <div class="flex items-center justify-end">
+        <a href="3d.html" aria-current="page" class="nav-3d-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-brand font-bold flex items-center gap-1.5 whitespace-nowrap">
+          <span>✦ Rubik 3D (Ngoại tuyến/Mở rộng)</span>
+        </a>
+      </div>
     </header>
 
-    <!-- Khung thông báo trạng thái (thay thế alert) -->
+    <!-- Khung thông báo trạng thái -->
     <div id="toast-banner" class="hidden panel-glass px-4 py-2.5 text-xs sm:text-sm text-emerald-200 border-emerald-400/40 flex items-center justify-between">
       <span id="toast-text"></span>
       <button id="toast-close" type="button" class="text-slate-400 hover:text-white ml-3 px-1.5">✕</button>
@@ -255,9 +265,9 @@
       <div class="flex items-start sm:items-center gap-2.5">
         <span class="mt-0.5 sm:mt-0 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-400/20 text-emerald-300 font-mono-num font-bold">3D</span>
         <div>
-          <strong class="font-brand text-emerald-200 tracking-wide">Bạn đang chuyển sang khu vực mở rộng: RUBIK 3D</strong>
+          <strong class="font-brand text-emerald-200 tracking-wide">Khu vực mở rộng: RUBIK 3D (Hỗ trợ đầy đủ r, l, u, f, M, E, S &amp; x, y, z)</strong>
           <p class="text-xs text-slate-300/90 mt-0.5">
-            Khu vực này tách riêng khỏi phần chính của website (119 công thức &amp; bấm giờ chuẩn). Mọi thao tác vuốt 3D chỉ áp dụng tại đây.
+            Vuốt trực tiếp lên mặt khối để xoay tầng, kéo vùng nền tối để xoay góc nhìn hoặc dùng nút xoay nhanh bên dưới.
           </p>
         </div>
       </div>
@@ -268,17 +278,6 @@
 
     <!-- Khu vực tách riêng & nổi bật dành cho RUBIK 3D -->
     <section aria-label="Khu vực mở rộng Rubik 3D" class="addon-studio-shell p-3.5 sm:p-5 flex flex-col gap-3 flex-1">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-emerald-400/20">
-        <div class="flex items-center gap-2.5">
-          <span class="text-[11px] font-mono-num uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-400 text-slate-950 font-bold">
-            Khu vực riêng • Rubik 3D
-          </span>
-          <span class="text-xs text-slate-300">Tách biệt hoàn toàn khỏi luồng tra cứu &amp; bấm giờ chính</span>
-        </div>
-        <span class="text-[11px] text-emerald-300/90 font-medium">Vuốt trực tiếp trên mặt khối để xoay</span>
-      </div>
-
-      <!-- Bố cục chính: Khối 3D bên trái + Bảng chức năng bên phải -->
       <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
         <!-- Cột trái: Khối Rubik 3D & điều khiển xoay cơ bản -->
         <section class="lg:col-span-7 panel-glass p-3.5 sm:p-4 flex flex-col gap-3 border-emerald-400/30">
@@ -314,6 +313,34 @@
               Chiều xoay: <span id="inv-mode-label" class="font-mono-num text-emerald-300">Thuận</span>
             </button>
           </div>
+
+          <!-- Bảng nút xoay tầng trực tiếp (bao gồm tầng giữa M và xoay 2 tầng r, u, f, xoay cả khối x, y) -->
+          <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400 mb-1.5 flex items-center justify-between">
+              <span>Nút xoay nhanh (kể cả tầng giữa &amp; 2 tầng)</span>
+              <span class="font-mono-num text-emerald-300/80">U R F L D B • M r u f x y</span>
+            </div>
+            <div class="grid grid-cols-6 sm:grid-cols-9 gap-1.5">
+              <button type="button" class="move-chip" data-move="U">U</button>
+              <button type="button" class="move-chip" data-move="U'">U'</button>
+              <button type="button" class="move-chip" data-move="R">R</button>
+              <button type="button" class="move-chip" data-move="R'">R'</button>
+              <button type="button" class="move-chip" data-move="F">F</button>
+              <button type="button" class="move-chip" data-move="F'">F'</button>
+              <button type="button" class="move-chip" data-move="L">L</button>
+              <button type="button" class="move-chip" data-move="L'">L'</button>
+              <button type="button" class="move-chip" data-move="D">D</button>
+              <button type="button" class="move-chip" data-move="D'">D'</button>
+              <button type="button" class="move-chip" data-move="B">B</button>
+              <button type="button" class="move-chip" data-move="B'">B'</button>
+              <button type="button" class="move-chip" data-move="M">M</button>
+              <button type="button" class="move-chip" data-move="M'">M'</button>
+              <button type="button" class="move-chip" data-move="r">r</button>
+              <button type="button" class="move-chip" data-move="r'">r'</button>
+              <button type="button" class="move-chip" data-move="x">x</button>
+              <button type="button" class="move-chip" data-move="y">y</button>
+            </div>
+          </div>
         </section>
 
         <!-- Cột phải: Bảng điều khiển theo từng chế độ -->
@@ -322,16 +349,14 @@
         <div id="panel-player" class="panel-glass p-4 sm:p-5 flex flex-col gap-4">
           <div>
             <h3 class="font-brand text-lg font-bold text-emerald-300">Chạy Minh Họa Công Thức CFOP</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Chọn công thức mẫu hoặc tự nhập dãy nước xoay để xem khối 3D chuyển động từng bước.</p>
+            <p class="text-xs text-slate-400 mt-0.5">Chọn công thức mẫu hoặc dán bất kỳ công thức nào (hỗ trợ cả <code class="text-emerald-300">r, u, f, M, x, y, z</code>).</p>
           </div>
 
-          <!-- Chọn nhanh công thức CFOP -->
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Công thức mẫu nhanh</label>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="preset-list"></div>
           </div>
 
-          <!-- Ô nhập thuật toán tùy chỉnh -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label for="alg-input" class="text-xs font-semibold text-slate-300">Chuỗi công thức (WCA)</label>
@@ -341,12 +366,11 @@
               id="alg-input"
               type="text"
               value="R U R' U' R' F R2 U' R' U' R U R' F'"
-              placeholder="Ví dụ: R U R' U' hoặc F R U R' U' F'"
+              placeholder="Ví dụ: r U R' U' r' F R F' hoặc x R' U R' D2..."
               class="w-full rounded-xl bg-slate-950/90 border border-slate-700/80 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm font-mono-num text-emerald-200 placeholder:text-slate-600"
             />
           </div>
 
-          <!-- Hiển thị từng bước của công thức -->
           <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3">
             <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
               <span>Tiến trình bước xoay</span>
@@ -355,7 +379,6 @@
             <div id="alg-tokens-box" class="flex flex-wrap gap-1.5 min-h-[34px]"></div>
           </div>
 
-          <!-- Tốc độ phát & nút điều khiển phát -->
           <div class="flex items-center justify-between gap-3 bg-slate-950/55 px-3 py-2 rounded-xl border border-slate-800/80">
             <label for="speed-range" class="text-xs text-slate-300 whitespace-nowrap">Tốc độ chạy:</label>
             <input id="speed-range" type="range" min="150" max="900" step="50" value="420" class="w-full accent-emerald-400 cursor-pointer" />
@@ -374,7 +397,7 @@
             </button>
           </div>
           <p class="text-[11px] text-slate-400 leading-relaxed">
-            Mẹo: Bấm <strong class="text-slate-200">Áp dụng case</strong> để đưa khối về trạng thái trước khi giải công thức, sau đó bấm <strong class="text-slate-200">Chạy</strong> để quan sát cách công thức đưa khối về hoàn chỉnh.
+            Mẹo: Bấm <strong class="text-slate-200">Áp dụng case</strong> để tạo trạng thái trước khi giải, sau đó bấm <strong class="text-slate-200">Chạy</strong> để quan sát từng bước đưa khối về hoàn chỉnh.
           </p>
         </div>
 
@@ -432,7 +455,6 @@
             <span class="text-[11px] font-mono-num px-2 py-1 rounded bg-slate-900 text-slate-400 border border-slate-800">localStorage</span>
           </div>
 
-          <!-- Mặt đồng hồ -->
           <div class="bg-slate-950/90 border border-emerald-400/25 rounded-2xl p-5 text-center shadow-inner">
             <div id="timer-display" class="font-mono-num text-4xl sm:text-5xl font-bold text-emerald-300 tracking-tight drop-shadow-[0_0_16px_rgba(52,211,153,0.28)]">
               00.00
@@ -451,7 +473,6 @@
             </button>
           </div>
 
-          <!-- Thống kê Best & Ao5 -->
           <div class="grid grid-cols-3 gap-2 text-center bg-slate-950/65 p-3 rounded-xl border border-slate-800/80">
             <div>
               <div class="text-[11px] text-slate-400">Số lượt</div>
@@ -467,7 +488,6 @@
             </div>
           </div>
 
-          <!-- Danh sách lượt giải -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold text-slate-300">Lịch sử lượt giải</span>
@@ -488,7 +508,7 @@
 
   <script>
     // =========================================================================
-    // DỮ LIỆU CÔNG THỨC CFOP MẪU CHO MÔ PHỎNG & ĐỐ NHẬN DIỆN
+    // DỮ LIỆU CÔNG THỨC CFOP MẪU (BAO GỒM CẢ WIDE MOVES & CUBE ROTATIONS)
     // =========================================================================
     const CFOP_CASES = [
       {
@@ -496,14 +516,14 @@
         name: "T-Perm (PLL)",
         group: "PLL • Hoán vị cạnh & góc",
         alg: "R U R' U' R' F R2 U' R' U' R U R' F'",
-        hint: "Hoán đổi 2 góc bên phải và 2 cạnh đối diện (trên - dưới)."
+        hint: "Hoán đổi 2 góc bên phải và 2 cạnh đối diện."
       },
       {
         id: "y-perm",
         name: "Y-Perm (PLL)",
         group: "PLL • Hoán vị chéo",
         alg: "F R U' R' U' R U R' F' R U R' U' R' F R F'",
-        hint: "Đổi chéo 2 góc và 2 cạnh, rất quen thuộc khi luyện PLL."
+        hint: "Đổi chéo 2 góc và 2 cạnh, dùng nhiều trong 2-Look PLL."
       },
       {
         id: "jb-perm",
@@ -513,49 +533,83 @@
         hint: "Ghép sẵn một cặp góc-cạnh bên phải rồi giải gọn."
       },
       {
-        id: "sune",
-        name: "Sune (OLL 27)",
-        group: "OLL • Định hướng mặt trên (OCLL)",
-        alg: "R U R' U R U2 R'",
-        hint: "Công thức kinh điển đưa 1 góc vàng lên mặt trên."
+        id: "aa-perm",
+        name: "Aa-Perm (PLL)",
+        group: "PLL • Hoán 3 góc (có xoay x)",
+        alg: "x R' U R' D2 R U' R' D2 R2 x'",
+        hint: "Đảo vòng 3 góc theo chiều kim đồng hồ."
       },
       {
-        id: "anti-sune",
-        name: "Anti-Sune (OLL 26)",
-        group: "OLL • Định hướng mặt trên (OCLL)",
-        alg: "R U2 R' U' R U' R'",
-        hint: "Bản đối xứng của Sune, xoay ngược nhịp U."
-      },
-      {
-        id: "sexy-move",
-        name: "Sexy Move (F2L cơ bản)",
-        group: "F2L / Trigger • Nhịp nền tảng",
-        alg: "R U R' U'",
-        hint: "Nhịp 4 bước cơ bản nhất trong speedcubing."
-      },
-      {
-        id: "sledgehammer",
-        name: "Sledgehammer (F2L / Edge)",
-        group: "F2L / Trigger • Tách cặp nhanh",
-        alg: "R' F R F'",
-        hint: "Dùng để tách cặp F2L hoặc lật cạnh nhanh gọn."
+        id: "ua-perm",
+        name: "Ua-Perm (PLL)",
+        group: "PLL • Hoán 3 cạnh ngược",
+        alg: "R U' R U R U R U' R' U' R2",
+        hint: "Hoán vị 3 cạnh mặt trên ngược chiều kim đồng hồ."
       },
       {
         id: "h-perm",
         name: "H-Perm (PLL)",
         group: "PLL • Đảo 2 cặp cạnh đối diện",
         alg: "M2 U M2 U2 M2 U M2",
-        hint: "Đảo 2 cặp cạnh đối nhau trên tầng U (mô phỏng bằng xoay mặt)."
+        hint: "Đảo 2 cặp cạnh đối nhau bằng tầng giữa M."
+      },
+      {
+        id: "z-perm",
+        name: "Z-Perm (PLL)",
+        group: "PLL • Đổi 2 cặp cạnh kề",
+        alg: "M' U M2 U M2 U M' U2 M2",
+        hint: "Đổi 2 cặp cạnh liền kề bằng tầng giữa M."
+      },
+      {
+        id: "sune",
+        name: "Sune (OLL 27)",
+        group: "OLL • Định hướng mặt trên",
+        alg: "R U R' U R U2 R'",
+        hint: "Công thức kinh điển đưa 1 góc vàng lên mặt trên."
+      },
+      {
+        id: "anti-sune",
+        name: "Anti-Sune (OLL 26)",
+        group: "OLL • Định hướng mặt trên",
+        alg: "R U2 R' U' R U' R'",
+        hint: "Bản đối xứng của Sune."
+      },
+      {
+        id: "chameleon",
+        name: "Chameleon (OLL 24)",
+        group: "OLL • Wide move r",
+        alg: "r U R' U' r' F R F'",
+        hint: "Sử dụng xoay 2 tầng r rất mượt."
+      },
+      {
+        id: "wide-sune",
+        name: "Wide Sune (OLL 07)",
+        group: "OLL • Tia chớp rộng",
+        alg: "r U R' U R U2 r'",
+        hint: "Biến thể Sune dùng xoay 2 tầng r."
+      },
+      {
+        id: "sexy-move",
+        name: "Sexy Move (F2L #04)",
+        group: "F2L / Trigger • Nhịp nền tảng",
+        alg: "R U R' U'",
+        hint: "Nhịp 4 bước cơ bản nhất trong speedcubing."
+      },
+      {
+        id: "sledgehammer",
+        name: "Sledgehammer (F2L #29)",
+        group: "F2L / Trigger • Tách cặp nhanh",
+        alg: "R' F R F'",
+        hint: "Dùng để tách cặp F2L hoặc lật cạnh nhanh gọn."
       }
     ];
 
-    // Danh sách nước xoay cơ bản hỗ trợ đầy đủ cả tầng ngoài (U, D, L, R, F, B) và tầng giữa (M, E, S)
-    const FACES = ["U", "D", "L", "R", "F", "B", "M", "E", "S"];
+    const OUTER_FACES = ["U", "D", "L", "R", "F", "B"];
     const MODIFIERS = ["", "'", "2"];
     const STORAGE_KEY = "qa_rubik_3d_solves_v1";
 
     // =========================================================================
-    // TIỆN ÍCH THÔNG BÁO & PHÂN TÍCH THUẬT TOÁN
+    // TIỆN ÍCH THÔNG BÁO & PHÂN TÍCH ĐẦY ĐỦ KÝ HIỆU WCA (R, r, Rw, M, x, y, z)
     // =========================================================================
     const toastBanner = document.getElementById("toast-banner");
     const toastText = document.getElementById("toast-text");
@@ -578,8 +632,11 @@
     toastClose.addEventListener("click", () => toastBanner.classList.add("hidden"));
 
     /**
-     * Phân tích chuỗi thuật toán thành mảng các nước xoay hợp lệ (U, D, L, R, F, B + ' hoặc 2).
-     * Bỏ qua ký tự không hợp lệ hoặc tự quy đổi các bước phổ biến.
+     * Phân tích chuỗi thuật toán giữ nguyên phân biệt chữ hoa/thường:
+     * - Tầng đơn: U, D, L, R, F, B, M, E, S
+     * - Hai tầng (Wide): r, l, u, d, f, b, Rw, Lw, Uw, Dw, Fw, Bw
+     * - Xoay cả khối: x, y, z
+     * - Hậu tố: ', 2, 2'
      */
     function parseAlgorithm(raw) {
       if (!raw || typeof raw !== "string") return [];
@@ -593,25 +650,28 @@
       const validMoves = [];
 
       for (const tok of tokens) {
-        const match = tok.match(/^([UDLRFBMES])(['2])?$/i);
+        const match = tok.match(/^([UDLRFB]w?|[udlrfbMESxyz])(2'|['2])?$/);
         if (match) {
-          const face = match[1].toUpperCase();
-          const mod = match[2] || "";
-          validMoves.push(face + mod);
+          const base = match[1];
+          const mod = match[2] === "2'" ? "2" : (match[2] || "");
+          validMoves.push(base + mod);
         }
       }
       return validMoves;
     }
 
-    /**
-     * Đảo ngược một nước xoay đơn lẻ (dùng để đưa khối về trạng thái trước khi thực hiện công thức).
-     */
+    function splitMoveToken(moveStr) {
+      const m = moveStr.match(/^([UDLRFB]w?|[udlrfbMESxyz])(['2])?$/);
+      if (!m) return null;
+      return { base: m[1], mod: m[2] || "" };
+    }
+
     function invertMove(move) {
-      const face = move[0];
-      const mod = move.slice(1);
-      if (mod === "2") return face + "2";
-      if (mod === "'") return face;
-      return face + "'";
+      const parsed = splitMoveToken(move);
+      if (!parsed) return move;
+      if (parsed.mod === "2") return parsed.base + "2";
+      if (parsed.mod === "'") return parsed.base;
+      return parsed.base + "'";
     }
 
     function invertAlgorithm(moves) {
@@ -625,7 +685,7 @@
       for (let i = 0; i < length; i++) {
         let face;
         do {
-          face = FACES[Math.floor(Math.random() * FACES.length)];
+          face = OUTER_FACES[Math.floor(Math.random() * OUTER_FACES.length)];
         } while (face === prevFace || (face === prevPrevFace && areOppositeFaces(face, prevFace)));
         const mod = MODIFIERS[Math.floor(Math.random() * MODIFIERS.length)];
         result.push(face + mod);
@@ -636,7 +696,7 @@
     }
 
     function areOppositeFaces(a, b) {
-      const pairs = new Set(["UD", "DU", "LR", "RL", "FB", "BF", "MES", "SEM"]);
+      const pairs = new Set(["UD", "DU", "LR", "RL", "FB", "BF"]);
       return pairs.has(a + b);
     }
 
@@ -655,7 +715,6 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     viewport.appendChild(renderer.domElement);
 
-    // Ánh sáng nổi bật các mặt và cạnh bo tròn của khối 3D
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambientLight);
 
@@ -667,22 +726,20 @@
     dirLight2.position.set(-7, -4, -6);
     scene.add(dirLight2);
 
-    // Nhóm gốc chứa toàn bộ 27 mảnh (cubies) để dễ xoay góc nhìn toàn khối
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // Nhóm tạm dùng khi một lớp mặt đang quay mượt
     const pivotGroup = new THREE.Group();
     scene.add(pivotGroup);
 
-    // Bảng màu chuẩn WCA + viền nhựa đen bóng
+    // Bảng màu chuẩn WCA (Trắng trên, Vàng dưới, Đỏ phải, Cam trái, Xanh lá trước, Xanh dương sau)
     const COLOR_MAP = {
-      U: 0xf8fafc, // Trắng (trên)
-      D: 0xfacc15, // Vàng (dưới)
-      R: 0xef4444, // Đỏ (phải)
-      L: 0xf97316, // Cam (trái)
-      F: 0x10b981, // Xanh lá ngọc (trước)
-      B: 0x3b82f6, // Xanh dương (sau)
+      U: 0xf8fafc,
+      D: 0xfacc15,
+      R: 0xef4444,
+      L: 0xf97316,
+      F: 0x10b981,
+      B: 0x3b82f6,
       INNER: 0x0f172a
     };
 
@@ -690,17 +747,21 @@
     const CUBIE_SIZE = 0.94;
     const STEP = 1.0;
 
+    // Khối hộp vô hình phủ kín khe hở giữa 27 viên để vuốt tay trên điện thoại không bao giờ bị lọt khe
+    const hitBoxMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(2.96, 2.96, 2.96),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+
     function createStickerTexture(hexColor) {
       const canvas = document.createElement("canvas");
       canvas.width = 128;
       canvas.height = 128;
       const ctx = canvas.getContext("2d");
 
-      // Nền nhựa tối bao quanh sticker
       ctx.fillStyle = "#0b1120";
       ctx.fillRect(0, 0, 128, 128);
 
-      // Sticker bo góc sắc nét
       const pad = 12;
       const r = 18;
       const w = 128 - pad * 2;
@@ -715,7 +776,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Ánh sáng phản chiếu nhẹ ở mép trên sticker
       const grad = ctx.createLinearGradient(0, pad, 0, pad + h);
       grad.addColorStop(0, "rgba(255,255,255,0.28)");
       grad.addColorStop(0.5, "rgba(255,255,255,0.03)");
@@ -738,11 +798,9 @@
       INNER: new THREE.MeshStandardMaterial({ color: COLOR_MAP.INNER, roughness: 0.6, metalness: 0.1 })
     };
 
-    // Thứ tự mặt BoxGeometry: +x (R), -x (L), +y (U), -y (D), +z (F), -z (B)
     const boxGeo = new THREE.BoxGeometry(CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE);
 
     function buildCube() {
-      // Xóa mảnh cũ nếu có
       while (rootGroup.children.length > 0) {
         rootGroup.remove(rootGroup.children[0]);
       }
@@ -766,11 +824,11 @@
           }
         }
       }
+      rootGroup.add(hitBoxMesh);
     }
 
     buildCube();
 
-    // Điều chỉnh kích thước canvas theo vùng chứa
     function resizeRenderer() {
       const w = viewport.clientWidth || 320;
       const h = viewport.clientHeight || 360;
@@ -782,7 +840,7 @@
     resizeRenderer();
 
     // =========================================================================
-    // HỆ THỐNG XOAY MẶT 3D (HỖ TRỢ XOAY TỨC THÌ & XOAY MƯỢT CÓ ANIMATION)
+    // HỆ THỐNG XOAY MẶT 3D (HỖ TRỢ 1 TẦNG, 2 TẦNG WIDE & XOAY TOÀN KHỐI x, y, z)
     // =========================================================================
     let isAnimatingMove = false;
     let moveCount = 0;
@@ -800,45 +858,61 @@
       statusBadgeEl.textContent = text;
     }
 
-    /**
-     * Trả về thông tin trục, lớp (-1, 0, 1) và góc quay chuẩn WCA / ký hiệu tầng giữa:
-     * Nhìn thẳng vào mặt đó theo chiều kim đồng hồ:
-     * - U (+y, layer 1): quay quanh +y góc -PI/2
-     * - D (-y, layer -1): quay quanh +y góc +PI/2
-     * - E (tầng giữa y, layer 0): cùng chiều quay với D (+PI/2 quanh +y)
-     * - R (+x, layer 1): quay quanh +x góc -PI/2
-     * - L (-x, layer -1): quay quanh +x góc +PI/2
-     * - M (tầng giữa x, layer 0): cùng chiều quay với L (+PI/2 quanh +x)
-     * - F (+z, layer 1): quay quanh +z góc -PI/2
-     * - B (-z, layer -1): quay quanh +z góc +PI/2
-     * - S (tầng giữa z, layer 0): cùng chiều quay với F (-PI/2 quanh +z)
-     */
     function getMoveSpec(moveStr) {
-      const face = moveStr[0];
-      const mod = moveStr.slice(1);
+      const parsed = splitMoveToken(moveStr);
+      if (!parsed) return null;
+
+      const { base, mod } = parsed;
       let dirSign = 1;
       if (mod === "'") dirSign = -1;
       if (mod === "2") dirSign = 2;
 
-      switch (face) {
+      switch (base) {
         case "U":
-          return { axis: "y", layer: 1, angle: (-Math.PI / 2) * dirSign };
+          return { axis: "y", layers: [1], angle: (-Math.PI / 2) * dirSign };
+        case "u":
+        case "Uw":
+          return { axis: "y", layers: [1, 0], angle: (-Math.PI / 2) * dirSign };
         case "D":
-          return { axis: "y", layer: -1, angle: (Math.PI / 2) * dirSign };
+          return { axis: "y", layers: [-1], angle: (Math.PI / 2) * dirSign };
+        case "d":
+        case "Dw":
+          return { axis: "y", layers: [-1, 0], angle: (Math.PI / 2) * dirSign };
         case "E":
-          return { axis: "y", layer: 0, angle: (Math.PI / 2) * dirSign };
+          return { axis: "y", layers: [0], angle: (Math.PI / 2) * dirSign };
+        case "y":
+          return { axis: "y", layers: [-1, 0, 1], angle: (-Math.PI / 2) * dirSign };
+
         case "R":
-          return { axis: "x", layer: 1, angle: (-Math.PI / 2) * dirSign };
+          return { axis: "x", layers: [1], angle: (-Math.PI / 2) * dirSign };
+        case "r":
+        case "Rw":
+          return { axis: "x", layers: [1, 0], angle: (-Math.PI / 2) * dirSign };
         case "L":
-          return { axis: "x", layer: -1, angle: (Math.PI / 2) * dirSign };
+          return { axis: "x", layers: [-1], angle: (Math.PI / 2) * dirSign };
+        case "l":
+        case "Lw":
+          return { axis: "x", layers: [-1, 0], angle: (Math.PI / 2) * dirSign };
         case "M":
-          return { axis: "x", layer: 0, angle: (Math.PI / 2) * dirSign };
+          return { axis: "x", layers: [0], angle: (Math.PI / 2) * dirSign };
+        case "x":
+          return { axis: "x", layers: [-1, 0, 1], angle: (-Math.PI / 2) * dirSign };
+
         case "F":
-          return { axis: "z", layer: 1, angle: (-Math.PI / 2) * dirSign };
+          return { axis: "z", layers: [1], angle: (-Math.PI / 2) * dirSign };
+        case "f":
+        case "Fw":
+          return { axis: "z", layers: [1, 0], angle: (-Math.PI / 2) * dirSign };
         case "B":
-          return { axis: "z", layer: -1, angle: (Math.PI / 2) * dirSign };
+          return { axis: "z", layers: [-1], angle: (Math.PI / 2) * dirSign };
+        case "b":
+        case "Bw":
+          return { axis: "z", layers: [-1, 0], angle: (Math.PI / 2) * dirSign };
         case "S":
-          return { axis: "z", layer: 0, angle: (-Math.PI / 2) * dirSign };
+          return { axis: "z", layers: [0], angle: (-Math.PI / 2) * dirSign };
+        case "z":
+          return { axis: "z", layers: [-1, 0, 1], angle: (-Math.PI / 2) * dirSign };
+
         default:
           return null;
       }
@@ -852,14 +926,13 @@
       const spec = getMoveSpec(moveStr);
       if (!spec) return;
 
-      const selected = cubies.filter((c) => Math.round(c.position[spec.axis] / STEP) === spec.layer);
+      const layerSet = new Set(spec.layers);
+      const selected = cubies.filter((c) => layerSet.has(Math.round(c.position[spec.axis] / STEP)));
       pivotGroup.rotation.set(0, 0, 0);
       pivotGroup.position.set(0, 0, 0);
       rootGroup.add(pivotGroup);
 
-      selected.forEach((c) => {
-        pivotGroup.attach(c);
-      });
+      selected.forEach((c) => pivotGroup.attach(c));
 
       pivotGroup.rotation[spec.axis] = spec.angle;
       pivotGroup.updateMatrixWorld();
@@ -867,7 +940,6 @@
       selected.forEach((c) => {
         rootGroup.attach(c);
         c.position.set(snapCoord(c.position.x), snapCoord(c.position.y), snapCoord(c.position.z));
-        // Làm tròn góc xoay về bội số của PI/2 để tránh trôi số thực
         const stepAngle = Math.PI / 2;
         c.rotation.x = Math.round(c.rotation.x / stepAngle) * stepAngle;
         c.rotation.y = Math.round(c.rotation.y / stepAngle) * stepAngle;
@@ -893,14 +965,13 @@
         }
 
         isAnimatingMove = true;
-        const selected = cubies.filter((c) => Math.round(c.position[spec.axis] / STEP) === spec.layer);
+        const layerSet = new Set(spec.layers);
+        const selected = cubies.filter((c) => layerSet.has(Math.round(c.position[spec.axis] / STEP)));
         pivotGroup.rotation.set(0, 0, 0);
         pivotGroup.position.set(0, 0, 0);
         rootGroup.add(pivotGroup);
 
-        selected.forEach((c) => {
-          pivotGroup.attach(c);
-        });
+        selected.forEach((c) => pivotGroup.attach(c));
 
         const startTime = performance.now();
         const targetAngle = spec.angle;
@@ -908,7 +979,6 @@
         function stepAnim(now) {
           const elapsed = now - startTime;
           const t = Math.min(1, elapsed / durationMs);
-          // Ease-out cubic giúp đầu xoay dứt khoát, cuối xoay êm
           const eased = 1 - Math.pow(1 - t, 3);
           pivotGroup.rotation[spec.axis] = targetAngle * eased;
 
@@ -945,19 +1015,19 @@
     }
 
     // =========================================================================
-    // VUỐT / KÉO TRỰC TIẾP TRÊN MẶT KHỐI 3D (CHUỘT & CẢM ỨNG) HOẶC XOAY GÓC NHÌN
+    // VUỐT / KÉO TRỰC TIẾP TRÊN MẶT KHỐI 3D (KHÔNG LỌT KHE) HOẶC XOAY GÓC NHÌN
     // =========================================================================
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
 
     let dragState = {
       active: false,
-      mode: "orbit", // "orbit" | "turn"
+      mode: "orbit",
       startX: 0,
       startY: 0,
       lastX: 0,
       lastY: 0,
-      hitCubie: null,
+      hitLocalPos: null,
       hitWorldNormal: null,
       hitWorldPoint: null,
       committedMove: false
@@ -979,17 +1049,13 @@
       return { x: dx / len, y: dy / len };
     }
 
-    /**
-     * Tìm nước xoay tầng (U, D, L, R, F, B, M, E, S) khớp nhất với hướng vuốt trên mặt khối.
-     */
-    function resolveSwipeMove(cubie, faceNormalWorld, hitPointWorld, swipeDx, swipeDy) {
+    function resolveSwipeMove(localPos, faceNormalWorld, hitPointWorld, swipeDx, swipeDy) {
       const swipeLen = Math.hypot(swipeDx, swipeDy);
-      if (swipeLen < 18) return null;
+      if (swipeLen < 14) return null;
 
       const sx = swipeDx / swipeLen;
       const sy = swipeDy / swipeLen;
 
-      // Xác định trục mặt bị chạm trong hệ tọa độ nội bộ của rootGroup
       const invRootQuat = rootGroup.quaternion.clone().invert();
       const localNormal = faceNormalWorld.clone().applyQuaternion(invRootQuat);
       const absNx = Math.abs(localNormal.x);
@@ -1001,42 +1067,26 @@
       else if (absNy > absNx && absNy > absNz) faceAxis = "y";
 
       const candidateAxes = ["x", "y", "z"].filter((ax) => ax !== faceAxis);
-      const localPos = cubie.position.clone();
       const rootQuat = rootGroup.quaternion.clone();
 
       let bestMatch = null;
-      let bestScore = 0.35; // Ngưỡng thẳng hàng tối thiểu để tránh nhận nhầm chéo
+      let bestScore = 0.3;
 
       for (const rotAxis of candidateAxes) {
-        const layerVal = Math.round(localPos[rotAxis] / STEP);
+        const layerVal = Math.max(-1, Math.min(1, Math.round(localPos[rotAxis] / STEP)));
         const axisVecLocal = new THREE.Vector3(
           rotAxis === "x" ? 1 : 0,
           rotAxis === "y" ? 1 : 0,
           rotAxis === "z" ? 1 : 0
         );
 
-        // Chiều dương của góc quay quanh rotAxis làm điểm hitPointWorld dịch chuyển theo vector tiếp tuyến:
-        // d(p)/d(theta) = axisVec x (p - centerOnAxis)
-        const centerOnAxis = new THREE.Vector3(
-          rotAxis === "x" ? 0 : localPos.x,
-          rotAxis === "y" ? 0 : localPos.y,
-          rotAxis === "z" ? 0 : localPos.z
-        );
-        const radiusLocal = localPos.clone().sub(centerOnAxis);
-        const tangentLocal = new THREE.Vector3().crossVectors(axisVecLocal, radiusLocal);
-        if (tangentLocal.lengthSq() < 1e-4) {
-          // Nếu chạm ngay tâm tầng giữa, dùng tích có hướng của trục quay và pháp tuyến mặt
-          tangentLocal.crossVectors(axisVecLocal, localNormal);
-        }
-        tangentLocal.normalize();
-
+        const tangentLocal = new THREE.Vector3().crossVectors(axisVecLocal, localNormal).normalize();
         const tangentWorld = tangentLocal.applyQuaternion(rootQuat).normalize();
         const screenDir = projectWorldVecToScreenDir(hitPointWorld, tangentWorld);
         const alignment = sx * screenDir.x + sy * screenDir.y;
 
         if (Math.abs(alignment) > bestScore) {
           bestScore = Math.abs(alignment);
-          // Nếu alignment > 0 nghĩa là vuốt theo chiều +theta quanh rotAxis; ngược lại là -theta
           const angleDir = alignment > 0 ? 1 : -1;
           const notation = mapAxisLayerAngleToNotation(rotAxis, layerVal, angleDir);
           if (notation) {
@@ -1049,10 +1099,6 @@
     }
 
     function mapAxisLayerAngleToNotation(axis, layer, angleDir) {
-      // Quy ước góc dương quanh trục +x, +y, +z theo quy tắc bàn tay phải:
-      // - Quanh +y: góc âm là U (layer 1), góc dương là D (layer -1) hoặc E (layer 0)
-      // - Quanh +x: góc âm là R (layer 1), góc dương là L (layer -1) hoặc M (layer 0)
-      // - Quanh +z: góc âm là F (layer 1) hoặc S (layer 0), góc dương là B (layer -1)
       if (axis === "y") {
         if (layer === 1) return angleDir < 0 ? "U" : "U'";
         if (layer === -1) return angleDir > 0 ? "D" : "D'";
@@ -1075,7 +1121,7 @@
       if (isAnimatingMove) return;
       getPointerNDC(e.clientX, e.clientY);
       raycaster.setFromCamera(pointerNDC, camera);
-      const hits = raycaster.intersectObjects(cubies, false);
+      const hits = raycaster.intersectObjects([hitBoxMesh, ...cubies], false);
 
       dragState.active = true;
       dragState.startX = e.clientX;
@@ -1087,12 +1133,14 @@
       if (hits.length > 0) {
         const hit = hits[0];
         dragState.mode = "turn";
-        dragState.hitCubie = hit.object;
-        dragState.hitWorldNormal = hit.face ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize() : new THREE.Vector3(0, 0, 1);
+        dragState.hitLocalPos = rootGroup.worldToLocal(hit.point.clone());
+        dragState.hitWorldNormal = hit.face
+          ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize()
+          : new THREE.Vector3(0, 0, 1);
         dragState.hitWorldPoint = hit.point.clone();
       } else {
         dragState.mode = "orbit";
-        dragState.hitCubie = null;
+        dragState.hitLocalPos = null;
       }
     });
 
@@ -1110,11 +1158,11 @@
         return;
       }
 
-      if (dragState.mode === "turn" && !dragState.committedMove && !isAnimatingMove && dragState.hitCubie) {
+      if (dragState.mode === "turn" && !dragState.committedMove && !isAnimatingMove && dragState.hitLocalPos) {
         const totalDx = e.clientX - dragState.startX;
         const totalDy = e.clientY - dragState.startY;
         let move = resolveSwipeMove(
-          dragState.hitCubie,
+          dragState.hitLocalPos,
           dragState.hitWorldNormal,
           dragState.hitWorldPoint,
           totalDx,
@@ -1134,7 +1182,7 @@
 
     window.addEventListener("pointerup", () => {
       dragState.active = false;
-      dragState.hitCubie = null;
+      dragState.hitLocalPos = null;
       dragState.committedMove = false;
     });
 
@@ -1142,7 +1190,6 @@
       rootGroup.rotation.set(0.28, -0.45, 0);
     });
 
-    // Đặt góc nhìn hơi nghiêng 3/4 dễ nhìn 3 mặt U, F, R ngay khi mở
     rootGroup.rotation.set(0.28, -0.45, 0);
 
     function resetCubeState() {
@@ -1160,16 +1207,12 @@
       setStatusBadge(`Đã trộn (${moves.length} bước)`);
     }
 
-    // Gắn sự kiện các nút xoay mặt trực tiếp
     document.querySelectorAll(".move-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (isAnimatingMove) return;
         let move = btn.getAttribute("data-move");
         if (invertNextManualMove) {
-          const face = move[0];
-          const mod = move.slice(1);
-          if (mod === "") move = face + "'";
-          else if (mod === "'") move = face;
+          move = invertMove(move);
         }
         executeMoveAnimated(move, 160, true);
         setStatusBadge(`Xoay ${move}`);
@@ -1202,13 +1245,11 @@
       document.getElementById("inv-mode-label").textContent = invertNextManualMove ? "Đảo (')" : "Thuận";
     });
 
-    // Phím tắt bàn phím (bỏ qua khi đang gõ vào ô input)
     window.addEventListener("keydown", (e) => {
       const tag = document.activeElement ? document.activeElement.tagName : "";
       if (tag === "INPUT" || tag === "TEXTAREA") return;
 
       if (e.code === "Space") {
-        // Nếu đang ở chế độ Timer thì Space không trộn nhầm khi bấm nút, chỉ trộn khi ở chế độ 1
         if (!document.getElementById("panel-player").classList.contains("hidden")) {
           e.preventDefault();
           if (!isAnimatingMove) {
@@ -1227,7 +1268,7 @@
       }
 
       const key = e.key.toUpperCase();
-      if (FACES.includes(key) && !isAnimatingMove) {
+      if (["U", "D", "L", "R", "F", "B", "M"].includes(key) && !isAnimatingMove) {
         const move = e.shiftKey ? key + "'" : key;
         executeMoveAnimated(move, 150, true);
         setStatusBadge(`Phím ${move}`);
@@ -1261,16 +1302,6 @@
       if (submodePill) {
         submodePill.textContent = `Chế độ: ${modeLabels[modeKey] || "Rubik 3D"}`;
       }
-
-      const noticeEl = document.getElementById("mode-3d-notice");
-      if (noticeEl) {
-        noticeEl.classList.remove("ring-2", "ring-emerald-300/70");
-        void noticeEl.offsetWidth;
-        noticeEl.classList.add("ring-2", "ring-emerald-300/70");
-        setTimeout(() => noticeEl.classList.remove("ring-2", "ring-emerald-300/70"), 750);
-      }
-
-      showToast(`Đã chuyển sang khu vực mở rộng Rubik 3D (${modeLabels[modeKey] || modeKey}) — tách biệt với trang chính.`);
 
       if (modeKey === "drill" && !currentDrillCase) {
         startNextDrillQuestion();
@@ -1326,7 +1357,7 @@
       stepProgressTextEl.textContent = `${currentStepIndex} / ${currentAlgMoves.length}`;
 
       if (!currentAlgMoves.length) {
-        algTokensBoxEl.innerHTML = `<span class="text-xs text-slate-500">Nhập công thức hợp lệ (U, D, L, R, F, B, ', 2)</span>`;
+        algTokensBoxEl.innerHTML = `<span class="text-xs text-slate-500">Nhập công thức hợp lệ (U, D, L, R, F, B, r, u, f, M, x, y, z...)</span>`;
         return;
       }
 
@@ -1448,6 +1479,15 @@
     });
 
     renderPresetButtons();
+
+    // Nhận công thức từ URL nếu người dùng bấm nút "🧊 3D" ở trang Công thức chính
+    const urlParams = new URLSearchParams(window.location.search);
+    const queryAlgo = urlParams.get("algo");
+    const queryName = urlParams.get("name");
+    if (queryAlgo) {
+      algInputEl.value = queryAlgo;
+      algNameBadgeEl.textContent = queryName || "Từ thư viện CFOP";
+    }
     loadAlgorithmFromInput(true);
 
     // =========================================================================
@@ -1474,7 +1514,6 @@
       const target = CFOP_CASES[Math.floor(Math.random() * CFOP_CASES.length)];
       currentDrillCase = target;
 
-      // Đặt khối về trạng thái trước khi giải công thức để người chơi nhận diện
       const moves = parseAlgorithm(target.alg);
       resetCubeState();
       invertAlgorithm(moves).forEach((m) => executeMoveInstant(m, false));
@@ -1482,7 +1521,6 @@
 
       drillPromptEl.textContent = `Khối 3D đang ở trạng thái cần giải bằng công thức nào? (${target.group})`;
 
-      // Tạo 4 đáp án (1 đúng + 3 nhiễu ngẫu nhiên)
       const pool = CFOP_CASES.filter((item) => item.id !== target.id);
       const shuffledPool = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
       const choices = [target, ...shuffledPool].sort(() => Math.random() - 0.5);
@@ -1587,13 +1625,10 @@
 
     function calculateAo5(list) {
       if (list.length < 5) return null;
-      // list được lưu mới nhất ở đầu -> lấy 5 lượt gần nhất
       const last5 = list.slice(0, 5).map((item) => item.timeMs);
       const sorted = [...last5].sort((a, b) => a - b);
-      // Loại bỏ nhanh nhất và chậm nhất theo chuẩn WCA
       const trimmed = sorted.slice(1, 4);
-      const avg = trimmed.reduce((sum, v) => sum + v, 0) / 3;
-      return avg;
+      return trimmed.reduce((sum, v) => sum + v, 0) / 3;
     }
 
     function renderSolvesStats() {
@@ -1725,9 +1760,6 @@
 
     renderSolvesStats();
 
-    // =========================================================================
-    // VÒNG LẶP RENDER 3D CHÍNH
-    // =========================================================================
     function animateLoop() {
       requestAnimationFrame(animateLoop);
       renderer.render(scene, camera);

@@ -1,130 +1,143 @@
 // 1. KHO DỮ LIỆU FULL 119 CÔNG THỨC CFOP (41 F2L + 57 OLL + 21 PLL)
 const FORMULAS_DATA = [
   // === NHÓM F2L (TRỌN BỘ 41 THẾ CHUẨN) ===
-  { id: "f2l-01", cat: "F2L", code: "F2L #01", name: "Cặp cơ bản bên phải", algo: "U (R U' R')" },
-  { id: "f2l-02", cat: "F2L", code: "F2L #02", name: "Cặp cơ bản mặt trước", algo: "U' (F' U F)" },
-  { id: "f2l-03", cat: "F2L", code: "F2L #03", name: "Đưa trực tiếp mặt trước", algo: "F' U' F" },
-  { id: "f2l-04", cat: "F2L", code: "F2L #04", name: "Đưa trực tiếp bên phải", algo: "R U R'" },
-  { id: "f2l-05", cat: "F2L", code: "F2L #05", name: "Tách cặp sai hướng phải", algo: "(U' R U R') U2 (R U' R')" },
-  { id: "f2l-06", cat: "F2L", code: "F2L #06", name: "Tách cặp sai hướng trước", algo: "(U F' U' F) U2 (F' U F)" },
-  { id: "f2l-07", cat: "F2L", code: "F2L #07", name: "Kéo góc phải ra sau", algo: "U' (R U2 R') U2 (R U' R')" },
-  { id: "f2l-08", cat: "F2L", code: "F2L #08", name: "Kéo góc trước sang trái", algo: "U (F' U2 F) U2 (F' U F)" },
-  { id: "f2l-09", cat: "F2L", code: "F2L #09", name: "Cạnh đối diện mặt phải", algo: "U' R U' R' U (F' U' F)" },
-  { id: "f2l-10", cat: "F2L", code: "F2L #10", name: "Cạnh đối diện mặt trước", algo: "U' (R U R') U (R U R')" },
-  { id: "f2l-11", cat: "F2L", code: "F2L #11", name: "Dính cặp lệch màu (Phải)", algo: "U' (R U2 R') U (F' U' F)" },
-  { id: "f2l-12", cat: "F2L", code: "F2L #12", name: "Dính cặp lệch màu (Trước)", algo: "(R U' R') U (R U' R') U2 (R U' R')" },
-  { id: "f2l-13", cat: "F2L", code: "F2L #13", name: "Dính cặp ngược màu (Trước)", algo: "U (F' U F) U' (F' U' F)" },
-  { id: "f2l-14", cat: "F2L", code: "F2L #14", name: "Dính cặp ngược màu (Phải)", algo: "U' (R U' R') U (R U R')" },
-  { id: "f2l-15", cat: "F2L", code: "F2L #15", name: "Cạnh kề góc sai màu (Phải)", algo: "(R U R') U2 (R U' R') U (R U' R')" },
-  { id: "f2l-16", cat: "F2L", code: "F2L #16", name: "Cạnh kề góc sai màu (Trước)", algo: "(F' U' F) U2 (F' U F) U' (F' U F)" },
-  { id: "f2l-17", cat: "F2L", code: "F2L #17", name: "Trắng ngửa lên, cạnh UR", algo: "(R U2 R') U' (R U R')" },
-  { id: "f2l-18", cat: "F2L", code: "F2L #18", name: "Trắng ngửa lên, cạnh UF", algo: "(F' U2 F) U (F' U' F)" },
-  { id: "f2l-19", cat: "F2L", code: "F2L #19", name: "Trắng ngửa lên, cạnh UB", algo: "U (R U2 R') U (R U' R')" },
-  { id: "f2l-20", cat: "F2L", code: "F2L #20", name: "Trắng ngửa lên, cạnh UL", algo: "U' (F' U2 F) U' (F' U F)" },
-  { id: "f2l-21", cat: "F2L", code: "F2L #21", name: "Trắng ngửa lên, kéo xa phải", algo: "U2 (R U R') U (R U' R')" },
-  { id: "f2l-22", cat: "F2L", code: "F2L #22", name: "Trắng ngửa lên, kéo xa trước", algo: "U2 (F' U' F) U' (F' U F)" },
-  { id: "f2l-23", cat: "F2L", code: "F2L #23", name: "Trắng ngửa lên, dính cạnh UF", algo: "U (F' U' F) U' (R U R')" },
-  { id: "f2l-24", cat: "F2L", code: "F2L #24", name: "Trắng ngửa lên, dính cạnh UR", algo: "U' (R U R') U (F' U' F)" },
-  { id: "f2l-25", cat: "F2L", code: "F2L #25", name: "Góc đúng hướng, cạnh UF", algo: "U' (F' U F) U (R U' R')" },
-  { id: "f2l-26", cat: "F2L", code: "F2L #26", name: "Góc đúng hướng, cạnh UR", algo: "U (R U' R') U' (F' U F)" },
-  { id: "f2l-27", cat: "F2L", code: "F2L #27", name: "Góc lệch phải, cạnh UR", algo: "(R U' R') U (R U' R')" },
-  { id: "f2l-28", cat: "F2L", code: "F2L #28", name: "Góc lệch trước, cạnh UF", algo: "(F' U F) U' (F' U F)" },
-  { id: "f2l-29", cat: "F2L", code: "F2L #29", name: "Góc lệch trước, cạnh UR", algo: "(R' F R F') (R U' R')" },
-  { id: "f2l-30", cat: "F2L", code: "F2L #30", name: "Góc lệch phải, cạnh UB", algo: "(R U R') U' (R U R')" },
-  { id: "f2l-31", cat: "F2L", code: "F2L #31", name: "Trắng ngửa lên, cạnh lật trong khe", algo: "U' (R' F R F') (R U' R')" },
-  { id: "f2l-32", cat: "F2L", code: "F2L #32", name: "Trắng ngửa lên, cạnh đúng trong khe", algo: "(R U R' U') (R U R' U') (R U R')" },
-  { id: "f2l-33", cat: "F2L", code: "F2L #33", name: "Trắng hướng phải, cạnh đúng trong khe", algo: "U' (R U' R') U2 (R U' R')" },
-  { id: "f2l-34", cat: "F2L", code: "F2L #34", name: "Trắng hướng trước, cạnh đúng trong khe", algo: "U (F' U F) U2 (F' U F)" },
-  { id: "f2l-35", cat: "F2L", code: "F2L #35", name: "Trắng hướng phải, cạnh lật trong khe", algo: "U' (R U R') U (F' U' F)" },
-  { id: "f2l-36", cat: "F2L", code: "F2L #36", name: "Trắng hướng trước, cạnh lật trong khe", algo: "U (F' U' F) U' (R U R')" },
-  { id: "f2l-37", cat: "F2L", code: "F2L #37", name: "Góc đúng hướng, cạnh bị lật", algo: "(R U' R') U (F' U2 F) U (F' U' F)" },
-  { id: "f2l-38", cat: "F2L", code: "F2L #38", name: "Cạnh đúng hướng, góc lệch phải", algo: "(R U' R') U' (R U R') U2 (R U' R')" },
-  { id: "f2l-39", cat: "F2L", code: "F2L #39", name: "Cạnh đúng hướng, góc lệch trước", algo: "(R U' R') U (R U2 R') U (R U' R')" },
-  { id: "f2l-40", cat: "F2L", code: "F2L #40", name: "Cả hai đều sai (Góc lệch phải)", algo: "(R U' R') (F' U2 F) (R U' R')" },
-  { id: "f2l-41", cat: "F2L", code: "F2L #41", name: "Cả hai đều sai (Góc lệch trước)", algo: "(R U R') U' (R U' R') U2 (F' U' F)" },
+  { id: "f2l-01", cat: "F2L", code: "F2L #01", name: "Cặp cơ bản bên phải", algo: "U (R U' R')", aliases: "f2l 1 basic insert right" },
+  { id: "f2l-02", cat: "F2L", code: "F2L #02", name: "Cặp cơ bản mặt trước", algo: "U' (F' U F)", aliases: "f2l 2 basic insert front" },
+  { id: "f2l-03", cat: "F2L", code: "F2L #03", name: "Đưa trực tiếp mặt trước", algo: "F' U' F", aliases: "f2l 3" },
+  { id: "f2l-04", cat: "F2L", code: "F2L #04", name: "Đưa trực tiếp bên phải", algo: "R U R'", aliases: "f2l 4 sexy move" },
+  { id: "f2l-05", cat: "F2L", code: "F2L #05", name: "Tách cặp sai hướng phải", algo: "(U' R U R') U2 (R U' R')", aliases: "f2l 5" },
+  { id: "f2l-06", cat: "F2L", code: "F2L #06", name: "Tách cặp sai hướng trước", algo: "(U F' U' F) U2 (F' U F)", aliases: "f2l 6" },
+  { id: "f2l-07", cat: "F2L", code: "F2L #07", name: "Kéo góc phải ra sau", algo: "U' (R U2 R') U2 (R U' R')", aliases: "f2l 7" },
+  { id: "f2l-08", cat: "F2L", code: "F2L #08", name: "Kéo góc trước sang trái", algo: "U (F' U2 F) U2 (F' U F)", aliases: "f2l 8" },
+  { id: "f2l-09", cat: "F2L", code: "F2L #09", name: "Cạnh đối diện mặt phải", algo: "U' R U' R' U (F' U' F)", aliases: "f2l 9" },
+  { id: "f2l-10", cat: "F2L", code: "F2L #10", name: "Cạnh đối diện mặt trước", algo: "U' (R U R') U (R U R')", aliases: "f2l 10" },
+  { id: "f2l-11", cat: "F2L", code: "F2L #11", name: "Dính cặp lệch màu (Phải)", algo: "U' (R U2 R') U (F' U' F)", aliases: "f2l 11" },
+  { id: "f2l-12", cat: "F2L", code: "F2L #12", name: "Dính cặp lệch màu (Trước)", algo: "(R U' R') U (R U' R') U2 (R U' R')", aliases: "f2l 12" },
+  { id: "f2l-13", cat: "F2L", code: "F2L #13", name: "Dính cặp ngược màu (Trước)", algo: "U (F' U F) U' (F' U' F)", aliases: "f2l 13" },
+  { id: "f2l-14", cat: "F2L", code: "F2L #14", name: "Dính cặp ngược màu (Phải)", algo: "U' (R U' R') U (R U R')", aliases: "f2l 14" },
+  { id: "f2l-15", cat: "F2L", code: "F2L #15", name: "Cạnh kề góc sai màu (Phải)", algo: "(R U R') U2 (R U' R') U (R U' R')", aliases: "f2l 15" },
+  { id: "f2l-16", cat: "F2L", code: "F2L #16", name: "Cạnh kề góc sai màu (Trước)", algo: "(F' U' F) U2 (F' U F) U' (F' U F)", aliases: "f2l 16" },
+  { id: "f2l-17", cat: "F2L", code: "F2L #17", name: "Trắng ngửa lên, cạnh UR", algo: "(R U2 R') U' (R U R')", aliases: "f2l 17" },
+  { id: "f2l-18", cat: "F2L", code: "F2L #18", name: "Trắng ngửa lên, cạnh UF", algo: "(F' U2 F) U (F' U' F)", aliases: "f2l 18" },
+  { id: "f2l-19", cat: "F2L", code: "F2L #19", name: "Trắng ngửa lên, cạnh UB", algo: "U (R U2 R') U (R U' R')", aliases: "f2l 19" },
+  { id: "f2l-20", cat: "F2L", code: "F2L #20", name: "Trắng ngửa lên, cạnh UL", algo: "U' (F' U2 F) U' (F' U F)", aliases: "f2l 20" },
+  { id: "f2l-21", cat: "F2L", code: "F2L #21", name: "Trắng ngửa lên, kéo xa phải", algo: "U2 (R U R') U (R U' R')", aliases: "f2l 21" },
+  { id: "f2l-22", cat: "F2L", code: "F2L #22", name: "Trắng ngửa lên, kéo xa trước", algo: "U2 (F' U' F) U' (F' U F)", aliases: "f2l 22" },
+  { id: "f2l-23", cat: "F2L", code: "F2L #23", name: "Trắng ngửa lên, dính cạnh UF", algo: "U (F' U' F) U' (R U R')", aliases: "f2l 23" },
+  { id: "f2l-24", cat: "F2L", code: "F2L #24", name: "Trắng ngửa lên, dính cạnh UR", algo: "U' (R U R') U (F' U' F)", aliases: "f2l 24" },
+  { id: "f2l-25", cat: "F2L", code: "F2L #25", name: "Góc đúng hướng, cạnh UF", algo: "U' (F' U F) U (R U' R')", aliases: "f2l 25" },
+  { id: "f2l-26", cat: "F2L", code: "F2L #26", name: "Góc đúng hướng, cạnh UR", algo: "U (R U' R') U' (F' U F)", aliases: "f2l 26" },
+  { id: "f2l-27", cat: "F2L", code: "F2L #27", name: "Góc lệch phải, cạnh UR", algo: "(R U' R') U (R U' R')", aliases: "f2l 27" },
+  { id: "f2l-28", cat: "F2L", code: "F2L #28", name: "Góc lệch trước, cạnh UF", algo: "(F' U F) U' (F' U F)", aliases: "f2l 28" },
+  { id: "f2l-29", cat: "F2L", code: "F2L #29", name: "Góc lệch trước, cạnh UR", algo: "(R' F R F') (R U' R')", aliases: "f2l 29 sledgehammer" },
+  { id: "f2l-30", cat: "F2L", code: "F2L #30", name: "Góc lệch phải, cạnh UB", algo: "(R U R') U' (R U R')", aliases: "f2l 30 sexy move" },
+  { id: "f2l-31", cat: "F2L", code: "F2L #31", name: "Trắng ngửa lên, cạnh lật trong khe", algo: "U' (R' F R F') (R U' R')", aliases: "f2l 31" },
+  { id: "f2l-32", cat: "F2L", code: "F2L #32", name: "Trắng ngửa lên, cạnh đúng trong khe", algo: "(R U R' U') (R U R' U') (R U R')", aliases: "f2l 32 triple sexy" },
+  { id: "f2l-33", cat: "F2L", code: "F2L #33", name: "Trắng hướng phải, cạnh đúng trong khe", algo: "U' (R U' R') U2 (R U' R')", aliases: "f2l 33" },
+  { id: "f2l-34", cat: "F2L", code: "F2L #34", name: "Trắng hướng trước, cạnh đúng trong khe", algo: "U (F' U F) U2 (F' U F)", aliases: "f2l 34" },
+  { id: "f2l-35", cat: "F2L", code: "F2L #35", name: "Trắng hướng phải, cạnh lật trong khe", algo: "U' (R U R') U (F' U' F)", aliases: "f2l 35" },
+  { id: "f2l-36", cat: "F2L", code: "F2L #36", name: "Trắng hướng trước, cạnh lật trong khe", algo: "U (F' U' F) U' (R U R')", aliases: "f2l 36" },
+  { id: "f2l-37", cat: "F2L", code: "F2L #37", name: "Góc đúng hướng, cạnh bị lật", algo: "(R U' R') U (F' U2 F) U (F' U' F)", aliases: "f2l 37" },
+  { id: "f2l-38", cat: "F2L", code: "F2L #38", name: "Cạnh đúng hướng, góc lệch phải", algo: "(R U' R') U' (R U R') U2 (R U' R')", aliases: "f2l 38" },
+  { id: "f2l-39", cat: "F2L", code: "F2L #39", name: "Cạnh đúng hướng, góc lệch trước", algo: "(R U' R') U (R U2 R') U (R U' R')", aliases: "f2l 39" },
+  { id: "f2l-40", cat: "F2L", code: "F2L #40", name: "Cả hai đều sai (Góc lệch phải)", algo: "(R U' R') (F' U2 F) (R U' R')", aliases: "f2l 40" },
+  { id: "f2l-41", cat: "F2L", code: "F2L #41", name: "Cả hai đều sai (Góc lệch trước)", algo: "(R U R') U' (R U' R') U2 (F' U' F)", aliases: "f2l 41" },
 
   // === NHÓM OLL (TRỌN BỘ 57 THẾ CHUẨN) ===
-  { id: "oll-01", cat: "OLL", code: "OLL #01", name: "Chấm Đơn (Dot #1)", algo: "(R U2) (R2 F R F') U2 (R' F R F')" },
-  { id: "oll-02", cat: "OLL", code: "OLL #02", name: "Chấm Đôi (Dot #2)", algo: "F (R U R' U') F' f (R U R' U') f'" },
-  { id: "oll-03", cat: "OLL", code: "OLL #03", name: "Chấm Góc Trái (Dot #3)", algo: "f (R U R' U') f' U' F (R U R' U') F'" },
-  { id: "oll-04", cat: "OLL", code: "OLL #04", name: "Chấm Góc Phải (Dot #4)", algo: "f (R U R' U') f' U F (R U R' U') F'" },
-  { id: "oll-05", cat: "OLL", code: "OLL #05", name: "Ô Vuông Nhỏ Phải", algo: "(r' U2) (R U R' U r)" },
-  { id: "oll-06", cat: "OLL", code: "OLL #06", name: "Ô Vuông Nhỏ Trái", algo: "(r U2) (R' U' R U' r')" },
-  { id: "oll-07", cat: "OLL", code: "OLL #07", name: "Tia Chớp Rộng Phải", algo: "(r U R' U) (R U2 r')" },
-  { id: "oll-08", cat: "OLL", code: "OLL #08", name: "Tia Chớp Rộng Trái", algo: "(r' U' R U') (R' U2 r)" },
-  { id: "oll-09", cat: "OLL", code: "OLL #09", name: "Con Diều Phải (Kite)", algo: "(R U R' U') R' F (R2 U R' U') F'" },
-  { id: "oll-10", cat: "OLL", code: "OLL #10", name: "Con Diều Trái (Kite)", algo: "(R U R' U) (R' F R F') (R U2 R')" },
-  { id: "oll-11", cat: "OLL", code: "OLL #11", name: "Tia Chớp Nhỏ Phải", algo: "r U R' U (R' F R F') R U2 r'" },
-  { id: "oll-12", cat: "OLL", code: "OLL #12", name: "Tia Chớp Nhỏ Trái", algo: "M' (R' U' R U') (R' U2 R) U' M" },
-  { id: "oll-13", cat: "OLL", code: "OLL #13", name: "Quân Mã Phải (Knight)", algo: "F U R U' R2 F' R U (R U' R')" },
-  { id: "oll-14", cat: "OLL", code: "OLL #14", name: "Quân Mã Trái (Knight)", algo: "R' F R U R' F' R (F U' F')" },
-  { id: "oll-15", cat: "OLL", code: "OLL #15", name: "Quân Mã Đèn Phải", algo: "(r' U' r) (R' U' R U) (r' U r)" },
-  { id: "oll-16", cat: "OLL", code: "OLL #16", name: "Quân Mã Đèn Trái", algo: "(r U r') (R U R' U') (r U' r')" },
-  { id: "oll-17", cat: "OLL", code: "OLL #17", name: "Chấm Chéo (Diagonal)", algo: "(R U R' U) (R' F R F') U2 (R' F R F')" },
-  { id: "oll-18", cat: "OLL", code: "OLL #18", name: "Vương Miện Chấm (Crown)", algo: "R U2 R2 F R F' U2 M' U R U' r'" },
-  { id: "oll-19", cat: "OLL", code: "OLL #19", name: "Con Bọ Chấm (Bunny)", algo: "M U (R U R' U') M' (R' F R F')" },
-  { id: "oll-20", cat: "OLL", code: "OLL #20", name: "Chữ X (4 Cạnh Lật)", algo: "(r U R' U') M2 (U R U' R') U' M'" },
-  { id: "oll-21", cat: "OLL", code: "OLL #21", name: "Cross H (Chữ Thập Đối)", algo: "R U2 R' U' (R U R' U') R U' R'" },
-  { id: "oll-22", cat: "OLL", code: "OLL #22", name: "Cross Pi (Xe Tăng)", algo: "R U2 (R2 U' R2 U' R2) U2 R" },
-  { id: "oll-23", cat: "OLL", code: "OLL #23", name: "Headlights (Đèn Pha)", algo: "R2 D (R' U2 R) D' (R' U2 R')" },
-  { id: "oll-24", cat: "OLL", code: "OLL #24", name: "Chameleon (Tắc Kè)", algo: "(r U R' U') (r' F R F')" },
-  { id: "oll-25", cat: "OLL", code: "OLL #25", name: "Bowtie (Nơ Bướm)", algo: "F' (r U R' U') (r' F R)" },
-  { id: "oll-26", cat: "OLL", code: "OLL #26", name: "Anti-Sune (Con Cá Trái)", algo: "R U2 R' U' R U' R'" },
-  { id: "oll-27", cat: "OLL", code: "OLL #27", name: "Sune (Con Cá Phải)", algo: "R U R' U R U2 R'" },
-  { id: "oll-28", cat: "OLL", code: "OLL #28", name: "Mũi Tên Nhỏ (Stealth)", algo: "(r U R' U') M (U R U' R')" },
-  { id: "oll-29", cat: "OLL", code: "OLL #29", name: "Dáng Khó Phải #1", algo: "(R U R' U') (R U' R') (F' U' F) (R U R')" },
-  { id: "oll-30", cat: "OLL", code: "OLL #30", name: "Dáng Khó Trái #2", algo: "F U (R U2 R' U') (R U2 R' U') F'" },
-  { id: "oll-31", cat: "OLL", code: "OLL #31", name: "Chữ P Ngược Phải", algo: "R' U' F (U R U' R') F' R" },
-  { id: "oll-32", cat: "OLL", code: "OLL #32", name: "Chữ P Ngược Trái", algo: "L U F' (U' L' U L) F L'" },
-  { id: "oll-33", cat: "OLL", code: "OLL #33", name: "Chữ T Đèn Cạnh", algo: "(R U R' U') (R' F R F')" },
-  { id: "oll-34", cat: "OLL", code: "OLL #34", name: "Chữ C Đèn Cạnh", algo: "(R U R2 U') (R' F) (R U R U') F'" },
-  { id: "oll-35", cat: "OLL", code: "OLL #35", name: "Con Cá Đôi (Fish Salad)", algo: "(R U2) (R2 F R F') (R U2 R')" },
-  { id: "oll-36", cat: "OLL", code: "OLL #36", name: "Chữ W Trái (Wario)", algo: "(L' U' L U') (L' U L U) (L F' L' F)" },
-  { id: "oll-37", cat: "OLL", code: "OLL #37", name: "Con Cá Đèn (Mounted Fish)", algo: "F (R U' R' U') (R U R') F'" },
-  { id: "oll-38", cat: "OLL", code: "OLL #38", name: "Chữ W Phải (Mario)", algo: "(R U R' U) (R U' R' U') (R' F R F')" },
-  { id: "oll-39", cat: "OLL", code: "OLL #39", name: "Tia Chớp Lớn Trái", algo: "L F' (L' U' L U) F U' L'" },
-  { id: "oll-40", cat: "OLL", code: "OLL #40", name: "Tia Chớp Lớn Phải", algo: "R' F (R U R' U') F' U R" },
-  { id: "oll-41", cat: "OLL", code: "OLL #41", name: "Dáng Khó Đèn Phải", algo: "(R U R' U R U2 R') F (R U R' U') F'" },
-  { id: "oll-42", cat: "OLL", code: "OLL #42", name: "Dáng Khó Đèn Trái", algo: "(R' U' R U' R' U2 R) F (R U R' U') F'" },
-  { id: "oll-43", cat: "OLL", code: "OLL #43", name: "Chữ P Trái", algo: "f' (L' U' L U) f" },
-  { id: "oll-44", cat: "OLL", code: "OLL #44", name: "Chữ P Phải", algo: "f (R U R' U') f'" },
-  { id: "oll-45", cat: "OLL", code: "OLL #45", name: "Chữ T Cơ Bản", algo: "F (R U R' U') F'" },
-  { id: "oll-46", cat: "OLL", code: "OLL #46", name: "Chữ C Đèn Đầu", algo: "R' U' (R' F R F') U R" },
-  { id: "oll-47", cat: "OLL", code: "OLL #47", name: "Góc L Nhỏ Trái", algo: "F' (L' U' L U) (L' U' L U) F" },
-  { id: "oll-48", cat: "OLL", code: "OLL #48", name: "Góc L Nhỏ Phải", algo: "F (R U R' U') (R U R' U') F'" },
-  { id: "oll-49", cat: "OLL", code: "OLL #49", name: "Góc L Thanh Phải", algo: "r U' r2 U r2 U r2 U' r" },
-  { id: "oll-50", cat: "OLL", code: "OLL #50", name: "Góc L Thanh Trái", algo: "r' U r2 U' r2 U' r2 U r'" },
-  { id: "oll-51", cat: "OLL", code: "OLL #51", name: "Đường Thẳng (Nắp Chai)", algo: "f (R U R' U') (R U R' U') f'" },
-  { id: "oll-52", cat: "OLL", code: "OLL #52", name: "Đường Thẳng Cạnh R", algo: "(R U R' U R U' B) U' B' R'" },
-  { id: "oll-53", cat: "OLL", code: "OLL #53", name: "Góc L Đèn Trái", algo: "(r' U' R U') (R' U R U') R' U2 r" },
-  { id: "oll-54", cat: "OLL", code: "OLL #54", name: "Góc L Đèn Phải", algo: "(r U R' U) (R U' R' U) R U2 r'" },
-  { id: "oll-55", cat: "OLL", code: "OLL #55", name: "Đường Cao Tốc (Highway)", algo: "(R' F R U) (R U' R2 F') R2 U' R' (U R U R')" },
-  { id: "oll-56", cat: "OLL", code: "OLL #56", name: "Đường Thẳng Đèn Đôi", algo: "(r' U' r) (U' R' U R) (U' R' U R) (r' U r)" },
-  { id: "oll-57", cat: "OLL", code: "OLL #57", name: "Chữ H Nhỏ (Mummy)", algo: "(R U R' U') M' (U R U' r')" },
+  { id: "oll-01", cat: "OLL", code: "OLL #01", name: "Chấm Đơn (Dot #1)", algo: "(R U2) (R2 F R F') U2 (R' F R F')", aliases: "oll 1 runway" },
+  { id: "oll-02", cat: "OLL", code: "OLL #02", name: "Chấm Đôi (Dot #2)", algo: "F (R U R' U') F' f (R U R' U') f'", aliases: "oll 2 zamboni" },
+  { id: "oll-03", cat: "OLL", code: "OLL #03", name: "Chấm Góc Trái (Dot #3)", algo: "f (R U R' U') f' U' F (R U R' U') F'", aliases: "oll 3 anti-mouse" },
+  { id: "oll-04", cat: "OLL", code: "OLL #04", name: "Chấm Góc Phải (Dot #4)", algo: "f (R U R' U') f' U F (R U R' U') F'", aliases: "oll 4 mouse" },
+  { id: "oll-05", cat: "OLL", code: "OLL #05", name: "Ô Vuông Nhỏ Phải", algo: "(r' U2) (R U R' U r)", aliases: "oll 5 square right" },
+  { id: "oll-06", cat: "OLL", code: "OLL #06", name: "Ô Vuông Nhỏ Trái", algo: "(r U2) (R' U' R U' r')", aliases: "oll 6 square left" },
+  { id: "oll-07", cat: "OLL", code: "OLL #07", name: "Tia Chớp Rộng Phải", algo: "(r U R' U) (R U2 r')", aliases: "oll 7 wide sune lightning" },
+  { id: "oll-08", cat: "OLL", code: "OLL #08", name: "Tia Chớp Rộng Trái", algo: "(r' U' R U') (R' U2 r)", aliases: "oll 8 wide anti-sune lightning" },
+  { id: "oll-09", cat: "OLL", code: "OLL #09", name: "Con Diều Phải (Kite)", algo: "(R U R' U') R' F (R2 U R' U') F'", aliases: "oll 9" },
+  { id: "oll-10", cat: "OLL", code: "OLL #10", name: "Con Diều Trái (Kite)", algo: "(R U R' U) (R' F R F') (R U2 R')", aliases: "oll 10" },
+  { id: "oll-11", cat: "OLL", code: "OLL #11", name: "Tia Chớp Nhỏ Phải", algo: "r U R' U (R' F R F') R U2 r'", aliases: "oll 11" },
+  { id: "oll-12", cat: "OLL", code: "OLL #12", name: "Tia Chớp Nhỏ Trái", algo: "M' (R' U' R U') (R' U2 R) U' M", aliases: "oll 12" },
+  { id: "oll-13", cat: "OLL", code: "OLL #13", name: "Quân Mã Phải (Knight)", algo: "F U R U' R2 F' R U (R U' R')", aliases: "oll 13 gun" },
+  { id: "oll-14", cat: "OLL", code: "OLL #14", name: "Quân Mã Trái (Knight)", algo: "R' F R U R' F' R (F U' F')", aliases: "oll 14" },
+  { id: "oll-15", cat: "OLL", code: "OLL #15", name: "Quân Mã Đèn Phải", algo: "(r' U' r) (R' U' R U) (r' U r)", aliases: "oll 15" },
+  { id: "oll-16", cat: "OLL", code: "OLL #16", name: "Quân Mã Đèn Trái", algo: "(r U r') (R U R' U') (r U' r')", aliases: "oll 16" },
+  { id: "oll-17", cat: "OLL", code: "OLL #17", name: "Chấm Chéo (Diagonal)", algo: "(R U R' U) (R' F R F') U2 (R' F R F')", aliases: "oll 17 slash" },
+  { id: "oll-18", cat: "OLL", code: "OLL #18", name: "Vương Miện Chấm (Crown)", algo: "R U2 R2 F R F' U2 M' U R U' r'", aliases: "oll 18" },
+  { id: "oll-19", cat: "OLL", code: "OLL #19", name: "Con Bọ Chấm (Bunny)", algo: "M U (R U R' U') M' (R' F R F')", aliases: "oll 19" },
+  { id: "oll-20", cat: "OLL", code: "OLL #20", name: "Chữ X (4 Cạnh Lật)", algo: "(r U R' U') M2 (U R U' R') U' M'", aliases: "oll 20 checkboard" },
+  { id: "oll-21", cat: "OLL", code: "OLL #21", name: "Cross H (Chữ Thập Đối)", algo: "R U2 R' U' (R U R' U') R U' R'", aliases: "oll 21 2-look oll double sune" },
+  { id: "oll-22", cat: "OLL", code: "OLL #22", name: "Cross Pi (Xe Tăng)", algo: "R U2 (R2 U' R2 U' R2) U2 R", aliases: "oll 22 2-look oll bruno" },
+  { id: "oll-23", cat: "OLL", code: "OLL #23", name: "Headlights (Đèn Pha)", algo: "R2 D (R' U2 R) D' (R' U2 R')", aliases: "oll 23 2-look oll superman" },
+  { id: "oll-24", cat: "OLL", code: "OLL #24", name: "Chameleon (Tắc Kè)", algo: "(r U R' U') (r' F R F')", aliases: "oll 24 2-look oll hammerhead" },
+  { id: "oll-25", cat: "OLL", code: "OLL #25", name: "Bowtie (Nơ Bướm)", algo: "F' (r U R' U') (r' F R)", aliases: "oll 25 2-look oll triple-sune" },
+  { id: "oll-26", cat: "OLL", code: "OLL #26", name: "Anti-Sune (Con Cá Trái)", algo: "R U2 R' U' R U' R'", aliases: "oll 26 2-look oll antisune" },
+  { id: "oll-27", cat: "OLL", code: "OLL #27", name: "Sune (Con Cá Phải)", algo: "R U R' U R U2 R'", aliases: "oll 27 2-look oll con ca" },
+  { id: "oll-28", cat: "OLL", code: "OLL #28", name: "Mũi Tên Nhỏ (Stealth)", algo: "(r U R' U') M (U R U' R')", aliases: "oll 28" },
+  { id: "oll-29", cat: "OLL", code: "OLL #29", name: "Dáng Khó Phải #1", algo: "(R U R' U') (R U' R') (F' U' F) (R U R')", aliases: "oll 29 awkward" },
+  { id: "oll-30", cat: "OLL", code: "OLL #30", name: "Dáng Khó Trái #2", algo: "F U (R U2 R' U') (R U2 R' U') F'", aliases: "oll 30 awkward" },
+  { id: "oll-31", cat: "OLL", code: "OLL #31", name: "Chữ P Ngược Phải", algo: "R' U' F (U R U' R') F' R", aliases: "oll 31 couch" },
+  { id: "oll-32", cat: "OLL", code: "OLL #32", name: "Chữ P Ngược Trái", algo: "L U F' (U' L' U L) F L'", aliases: "oll 32" },
+  { id: "oll-33", cat: "OLL", code: "OLL #33", name: "Chữ T Đèn Cạnh", algo: "(R U R' U') (R' F R F')", aliases: "oll 33 sexy sledge" },
+  { id: "oll-34", cat: "OLL", code: "OLL #34", name: "Chữ C Đèn Cạnh", algo: "(R U R2 U') (R' F) (R U R U') F'", aliases: "oll 34 city" },
+  { id: "oll-35", cat: "OLL", code: "OLL #35", name: "Con Cá Đôi (Fish Salad)", algo: "(R U2) (R2 F R F') (R U2 R')", aliases: "oll 35" },
+  { id: "oll-36", cat: "OLL", code: "OLL #36", name: "Chữ W Trái (Wario)", algo: "(L' U' L U') (L' U L U) (L F' L' F)", aliases: "oll 36" },
+  { id: "oll-37", cat: "OLL", code: "OLL #37", name: "Con Cá Đèn (Mounted Fish)", algo: "F (R U' R' U') (R U R') F'", aliases: "oll 37 untrea" },
+  { id: "oll-38", cat: "OLL", code: "OLL #38", name: "Chữ W Phải (Mario)", algo: "(R U R' U) (R U' R' U') (R' F R F')", aliases: "oll 38" },
+  { id: "oll-39", cat: "OLL", code: "OLL #39", name: "Tia Chớp Lớn Trái", algo: "L F' (L' U' L U) F U' L'", aliases: "oll 39 fungus" },
+  { id: "oll-40", cat: "OLL", code: "OLL #40", name: "Tia Chớp Lớn Phải", algo: "R' F (R U R' U') F' U R", aliases: "oll 40" },
+  { id: "oll-41", cat: "OLL", code: "OLL #41", name: "Dáng Khó Đèn Phải", algo: "(R U R' U R U2 R') F (R U R' U') F'", aliases: "oll 41" },
+  { id: "oll-42", cat: "OLL", code: "OLL #42", name: "Dáng Khó Đèn Trái", algo: "(R' U' R U' R' U2 R) F (R U R' U') F'", aliases: "oll 42" },
+  { id: "oll-43", cat: "OLL", code: "OLL #43", name: "Chữ P Trái", algo: "f' (L' U' L U) f", aliases: "oll 43" },
+  { id: "oll-44", cat: "OLL", code: "OLL #44", name: "Chữ P Phải", algo: "f (R U R' U') f'", aliases: "oll 44" },
+  { id: "oll-45", cat: "OLL", code: "OLL #45", name: "Chữ T Cơ Bản", algo: "F (R U R' U') F'", aliases: "oll 45 2-look oll fruruf" },
+  { id: "oll-46", cat: "OLL", code: "OLL #46", name: "Chữ C Đèn Đầu", algo: "R' U' (R' F R F') U R", aliases: "oll 46 seein headlights" },
+  { id: "oll-47", cat: "OLL", code: "OLL #47", name: "Góc L Nhỏ Trái", algo: "F' (L' U' L U) (L' U' L U) F", aliases: "oll 47" },
+  { id: "oll-48", cat: "OLL", code: "OLL #48", name: "Góc L Nhỏ Phải", algo: "F (R U R' U') (R U R' U') F'", aliases: "oll 48 breakneck" },
+  { id: "oll-49", cat: "OLL", code: "OLL #49", name: "Góc L Thanh Phải", algo: "r U' r2 U r2 U r2 U' r", aliases: "oll 49 squeaky" },
+  { id: "oll-50", cat: "OLL", code: "OLL #50", name: "Góc L Thanh Trái", algo: "r' U r2 U' r2 U' r2 U r'", aliases: "oll 50" },
+  { id: "oll-51", cat: "OLL", code: "OLL #51", name: "Đường Thẳng (Nắp Chai)", algo: "f (R U R' U') (R U R' U') f'", aliases: "oll 51 bottlecap" },
+  { id: "oll-52", cat: "OLL", code: "OLL #52", name: "Đường Thẳng Cạnh R", algo: "(R U R' U R U' B) U' B' R'", aliases: "oll 52 rice cooker" },
+  { id: "oll-53", cat: "OLL", code: "OLL #53", name: "Góc L Đèn Trái", algo: "(r' U' R U') (R' U R U') R' U2 r", aliases: "oll 53 frying pan" },
+  { id: "oll-54", cat: "OLL", code: "OLL #54", name: "Góc L Đèn Phải", algo: "(r U R' U) (R U' R' U) R U2 r'", aliases: "oll 54" },
+  { id: "oll-55", cat: "OLL", code: "OLL #55", name: "Đường Cao Tốc (Highway)", algo: "(R' F R U) (R U' R2 F') R2 U' R' (U R U R')", aliases: "oll 55" },
+  { id: "oll-56", cat: "OLL", code: "OLL #56", name: "Đường Thẳng Đèn Đôi", algo: "(r' U' r) (U' R' U R) (U' R' U R) (r' U r)", aliases: "oll 56 street lights" },
+  { id: "oll-57", cat: "OLL", code: "OLL #57", name: "Chữ H Nhỏ (Mummy)", algo: "(R U R' U') M' (U R U' r')", aliases: "oll 57" },
 
   // === NHÓM PLL (TRỌN BỘ 21 THẾ CHUẨN) ===
-  { id: "pll-ua", cat: "PLL", code: "PLL #01", name: "Ua-Perm (Hoán 3 cạnh ngược)", algo: "(R U' R U) R U (R U' R' U') R2" },
-  { id: "pll-ub", cat: "PLL", code: "PLL #02", name: "Ub-Perm (Hoán 3 cạnh thuận)", algo: "R2 U (R U R' U') R' U' (R' U R')" },
-  { id: "pll-h", cat: "PLL", code: "PLL #03", name: "H-Perm (Chữ Thập Đối)", algo: "M2 U M2 U2 M2 U M2" },
-  { id: "pll-z", cat: "PLL", code: "PLL #04", name: "Z-Perm (Đổi 2 cặp cạnh kề)", algo: "M' U (M2 U M2) U (M' U2 M2)" },
-  { id: "pll-aa", cat: "PLL", code: "PLL #05", name: "Aa-Perm (Hoán 3 góc thuận)", algo: "x (R' U R') D2 (R U' R') D2 R2 x'" },
-  { id: "pll-ab", cat: "PLL", code: "PLL #06", name: "Ab-Perm (Hoán 3 góc ngược)", algo: "x R2 D2 (R U R') D2 (R U' R) x'" },
-  { id: "pll-e", cat: "PLL", code: "PLL #07", name: "E-Perm (Đổi 2 cặp góc)", algo: "x' (R U' R' D) (R U R' D') (R U R' D) (R U' R' D') x" },
-  { id: "pll-t", cat: "PLL", code: "PLL #08", name: "T-Perm (Chữ T)", algo: "(R U R' U') R' F R2 U' R' U' (R U R' F')" },
-  { id: "pll-jb", cat: "PLL", code: "PLL #09", name: "Jb-Perm (Chữ J Phải)", algo: "(R U R' F') (R U R' U') R' F R2 U' R'" },
-  { id: "pll-ja", cat: "PLL", code: "PLL #10", name: "Ja-Perm (Chữ J Trái)", algo: "(R' U L' U2) (R U' R' U2 R) L" },
-  { id: "pll-rb", cat: "PLL", code: "PLL #11", name: "Rb-Perm (Chữ R Phải)", algo: "(R' U2 R U2) R' F (R U R' U') R' F' R2" },
-  { id: "pll-ra", cat: "PLL", code: "PLL #12", name: "Ra-Perm (Chữ R Trái)", algo: "(R U' R' U') (R U R D) (R' U' R D') (R' U2 R')" },
-  { id: "pll-f", cat: "PLL", code: "PLL #13", name: "F-Perm (Chữ F)", algo: "(R' U' F') (R U R' U') R' F R2 U' R' U' (R U R' U R)" },
-  { id: "pll-v", cat: "PLL", code: "PLL #14", name: "V-Perm (Chữ V)", algo: "(R' U R' U') y (R' F' R2 U') (R' U R' F) R F" },
-  { id: "pll-y", cat: "PLL", code: "PLL #15", name: "Y-Perm (Chữ Y)", algo: "F (R U' R' U') (R U R' F') (R U R' U') (R' F R F')" },
-  { id: "pll-na", cat: "PLL", code: "PLL #16", name: "Na-Perm (Chữ N Phải)", algo: "(R U R' U) (R U R' F') (R U R' U') R' F R2 U' R' U2 (R U' R')" },
-  { id: "pll-nb", cat: "PLL", code: "PLL #17", name: "Nb-Perm (Chữ N Trái)", algo: "(R' U R U') (R' F' U' F) (R U R' F) R' F' (R U' R)" },
-  { id: "pll-ga", cat: "PLL", code: "PLL #18", name: "Ga-Perm", algo: "R2 U (R' U R' U') (R U' R2) D U' (R' U R D')" },
-  { id: "pll-gb", cat: "PLL", code: "PLL #19", name: "Gb-Perm", algo: "(F' U' F) (R2 u R' U) (R U' R u') R2" },
-  { id: "pll-gc", cat: "PLL", code: "PLL #20", name: "Gc-Perm", algo: "R2 U' (R U' R U) (R' U R2) D' U (R U' R' D)" },
-  { id: "pll-gd", cat: "PLL", code: "PLL #21", name: "Gd-Perm", algo: "(D' R U R' U') D (R2 U' R U') (R' U R' U) R2" }
+  { id: "pll-ua", cat: "PLL", code: "PLL #01", name: "Ua-Perm (Hoán 3 cạnh ngược)", algo: "(R U' R U) R U (R U' R' U') R2", aliases: "pll 1 u-perm chu u 2-look pll" },
+  { id: "pll-ub", cat: "PLL", code: "PLL #02", name: "Ub-Perm (Hoán 3 cạnh thuận)", algo: "R2 U (R U R' U') R' U' (R' U R')", aliases: "pll 2 u-perm chu u 2-look pll" },
+  { id: "pll-h", cat: "PLL", code: "PLL #03", name: "H-Perm (Chữ Thập Đối)", algo: "M2 U M2 U2 M2 U M2", aliases: "pll 3 h-perm chu h 2-look pll" },
+  { id: "pll-z", cat: "PLL", code: "PLL #04", name: "Z-Perm (Đổi 2 cặp cạnh kề)", algo: "M' U (M2 U M2) U (M' U2 M2)", aliases: "pll 4 z-perm chu z 2-look pll" },
+  { id: "pll-aa", cat: "PLL", code: "PLL #05", name: "Aa-Perm (Hoán 3 góc thuận)", algo: "x (R' U R') D2 (R U' R') D2 R2 x'", aliases: "pll 5 a-perm chu a 2-look pll" },
+  { id: "pll-ab", cat: "PLL", code: "PLL #06", name: "Ab-Perm (Hoán 3 góc ngược)", algo: "x R2 D2 (R U R') D2 (R U' R) x'", aliases: "pll 6 a-perm chu a 2-look pll" },
+  { id: "pll-e", cat: "PLL", code: "PLL #07", name: "E-Perm (Đổi 2 cặp góc)", algo: "x' (R U' R' D) (R U R' D') (R U R' D) (R U' R' D') x", aliases: "pll 7 e-perm chu e 2-look pll" },
+  { id: "pll-t", cat: "PLL", code: "PLL #08", name: "T-Perm (Chữ T)", algo: "(R U R' U') R' F R2 U' R' U' (R U R' F')", aliases: "pll 8 t-perm chu t 2-look pll" },
+  { id: "pll-jb", cat: "PLL", code: "PLL #09", name: "Jb-Perm (Chữ J Phải)", algo: "(R U R' F') (R U R' U') R' F R2 U' R'", aliases: "pll 9 j-perm chu j 2-look pll" },
+  { id: "pll-ja", cat: "PLL", code: "PLL #10", name: "Ja-Perm (Chữ J Trái)", algo: "(R' U L' U2) (R U' R' U2 R) L", aliases: "pll 10 j-perm chu j" },
+  { id: "pll-rb", cat: "PLL", code: "PLL #11", name: "Rb-Perm (Chữ R Phải)", algo: "(R' U2 R U2) R' F (R U R' U') R' F' R2", aliases: "pll 11 r-perm chu r" },
+  { id: "pll-ra", cat: "PLL", code: "PLL #12", name: "Ra-Perm (Chữ R Trái)", algo: "(R U' R' U') (R U R D) (R' U' R D') (R' U2 R')", aliases: "pll 12 r-perm chu r" },
+  { id: "pll-f", cat: "PLL", code: "PLL #13", name: "F-Perm (Chữ F)", algo: "(R' U' F') (R U R' U') R' F R2 U' R' U' (R U R' U R)", aliases: "pll 13 f-perm chu f" },
+  { id: "pll-v", cat: "PLL", code: "PLL #14", name: "V-Perm (Chữ V)", algo: "(R' U R' U') y (R' F' R2 U') (R' U R' F) R F", aliases: "pll 14 v-perm chu v" },
+  { id: "pll-y", cat: "PLL", code: "PLL #15", name: "Y-Perm (Chữ Y)", algo: "F (R U' R' U') (R U R' F') (R U R' U') (R' F R F')", aliases: "pll 15 y-perm chu y 2-look pll" },
+  { id: "pll-na", cat: "PLL", code: "PLL #16", name: "Na-Perm (Chữ N Phải)", algo: "(R U R' U) (R U R' F') (R U R' U') R' F R2 U' R' U2 (R U' R')", aliases: "pll 16 n-perm chu n" },
+  { id: "pll-nb", cat: "PLL", code: "PLL #17", name: "Nb-Perm (Chữ N Trái)", algo: "(R' U R U') (R' F' U' F) (R U R' F) R' F' (R U' R)", aliases: "pll 17 n-perm chu n" },
+  { id: "pll-ga", cat: "PLL", code: "PLL #18", name: "Ga-Perm", algo: "R2 U (R' U R' U') (R U' R2) D U' (R' U R D')", aliases: "pll 18 g-perm chu g" },
+  { id: "pll-gb", cat: "PLL", code: "PLL #19", name: "Gb-Perm", algo: "(F' U' F) (R2 u R' U) (R U' R u') R2", aliases: "pll 19 g-perm chu g" },
+  { id: "pll-gc", cat: "PLL", code: "PLL #20", name: "Gc-Perm", algo: "R2 U' (R U' R U) (R' U R2) D' U (R U' R' D)", aliases: "pll 20 g-perm chu g" },
+  { id: "pll-gd", cat: "PLL", code: "PLL #21", name: "Gd-Perm", algo: "(D' R U R' U') D (R2 U' R U') (R' U R' U) R2", aliases: "pll 21 g-perm chu g" }
 ];
+
+// Chuẩn hóa chuỗi tìm kiếm (bỏ dấu tiếng Việt, dấu #, ngoặc đơn, khoảng trắng thừa)
+function normalizeSearchText(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/[#()\-]/g, " ")
+    .replace(/\b0+(\d+)\b/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 // 2. BỘ MÔ PHỎNG & VẼ SƠ ĐỒ MẶT RUBIK TỰ ĐỘNG TỪ CÔNG THỨC
 function buildCubeStateFromInverse(algo, category) {
@@ -133,8 +146,8 @@ function buildCubeStateFromInverse(algo, category) {
     D: Array.from({ length: 3 }, () => Array(3).fill("W")),
     F: Array.from({ length: 3 }, () => Array(3).fill("G")),
     B: Array.from({ length: 3 }, () => Array(3).fill("B")),
-    R: Array.from({ length: 3 }, () => Array(3).fill("R")),
-    L: Array.from({ length: 3 }, () => Array(3).fill("O"))
+    R: Array.from({ length: 3 }, () => Array(3).fill("O")),
+    L: Array.from({ length: 3 }, () => Array(3).fill("R"))
   };
 
   function rotCW(f) {
@@ -416,7 +429,7 @@ function updateCounters() {
 }
 
 function renderFormulas() {
-  const keyword = searchInput.value.toLowerCase().trim();
+  const normKeyword = normalizeSearchText(searchInput.value);
 
   const filtered = FORMULAS_DATA.filter((item) => {
     const isLearned = learnedIds.has(item.id);
@@ -425,14 +438,18 @@ function renderFormulas() {
       (currentFilter === "learned" && isLearned) ||
       item.cat === currentFilter;
 
-    const searchText = `${item.code} ${item.name} ${item.algo} ${item.cat}`.toLowerCase();
-    const matchKeyword = searchText.includes(keyword);
+    if (!normKeyword) return matchTab;
+
+    const searchBlob = normalizeSearchText(
+      `${item.code} ${item.name} ${item.algo} ${item.cat} ${item.aliases || ""}`
+    );
+    const matchKeyword = searchBlob.includes(normKeyword);
 
     return matchTab && matchKeyword;
   });
 
   if (filtered.length === 0) {
-    gridEl.innerHTML = `<div class="empty-state">Không tìm thấy công thức nào phù hợp với bộ lọc hiện tại.</div>`;
+    gridEl.innerHTML = `<div class="empty-state">Không tìm thấy công thức nào phù hợp với từ khóa "${searchInput.value}". Thử tìm theo mã (VD: OLL 27, T-Perm, F2L 1) hoặc ký hiệu xoay!</div>`;
     return;
   }
 
@@ -441,12 +458,14 @@ function renderFormulas() {
       const isLearned = learnedIds.has(item.id);
       const badgeClass = `badge-${item.cat.toLowerCase()}`;
       const rawAlgo = item.algo.replace(/[()]/g, "");
+      const url3d = `3d.html?algo=${encodeURIComponent(rawAlgo)}&name=${encodeURIComponent(`${item.code} - ${item.name}`)}`;
 
       return `
         <article class="card ${isLearned ? "is-learned" : ""}">
           <div class="card-top">
             <span class="badge ${badgeClass}">${item.code}</span>
             <div class="card-actions">
+              <a href="${url3d}" class="icon-btn" style="text-decoration:none;" title="Mô phỏng trực tiếp trên Rubik 3D">🧊 3D</a>
               ${item.cat !== "F2L" ? `<a href="trainer.html?case=${item.id}" class="icon-btn" style="text-decoration:none;" title="Luyện riêng thế này">⚡ Luyện</a>` : ""}
               <button class="icon-btn learn-btn ${isLearned ? "active" : ""}" data-id="${item.id}" title="Đánh dấu đã thuộc">
                 ${isLearned ? "✓ Đã thuộc" : "+ Học"}
