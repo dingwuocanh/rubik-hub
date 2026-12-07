@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Q&A RUBIK - Thư Viện Full 119 Công Thức CFOP & Bấm Giờ</title>
-  <meta name="description" content="Thư viện trọn bộ 119 công thức CFOP (Full 41 F2L, 57 OLL, 21 PLL) trực quan kèm đồng hồ bấm giờ chuẩn WCA.">
+  <title>Q&A RUBIK - Thư Viện Full Các Công Thức CFOP & Bấm Giờ</title>
+  <meta name="description" content="Thư viện trọn bộ Full các công thức CFOP (F2L, OLL, PLL) trực quan kèm đồng hồ bấm giờ chuẩn WCA.">
   
   <!-- Thẻ hiển thị đẹp khi gửi link qua Messenger, Zalo, Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Q&A RUBIK - Thư Viện Full CFOP & Đồng Hồ Bấm Giờ WCA">
-  <meta property="og:description" content="Tra cứu nhanh 119 công thức F2L, OLL, PLL kèm sơ đồ nhận diện và luyện tập với đồng hồ chuẩn thi đấu.">
+  <meta property="og:description" content="Tra cứu nhanh Full các công thức F2L, OLL, PLL kèm sơ đồ nhận diện và luyện tập với đồng hồ chuẩn thi đấu.">
   <meta property="og:image" content="images/logo.png">
 
   <link rel="icon" type="image/png" href="images/logo.png">
@@ -48,8 +48,8 @@
   <main class="container">
     <section class="hero-banner">
       <div class="hero-text">
-        <h1>Thư viện Full 119 công thức CFOP</h1>
-        <p>Trọn bộ 41 F2L, 57 OLL và 21 PLL kèm sơ đồ nhận diện trực quan & theo dõi tiến độ thuộc bài.</p>
+        <h1>Thư viện Full các công thức CFOP</h1>
+        <p>Trọn bộ các công thức F2L, OLL và PLL kèm sơ đồ nhận diện trực quan & theo dõi tiến độ thuộc bài.</p>
         <div class="progress-wrap">
           <span class="progress-text">Đã thuộc: <strong id="learned-count">0 / 119</strong> công thức</span>
           <div class="progress-bar">
@@ -78,8 +78,114 @@
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 <strong>Q&A RUBIK</strong> • Công cụ tra cứu Full CFOP & Luyện tập Speedcubing</p>
+    <p>
+      © 2026 <strong>Q&A RUBIK</strong> • Công cụ tra cứu Full CFOP & Luyện tập Speedcubing
+      • <a href="https://www.tiktok.com/@qarubik" target="_blank" rel="noopener noreferrer" class="footer-tiktok-link">TikTok @qarubik</a>
+      • <button type="button" id="qa-reopen-notice" class="footer-notice-btn">🔔 Xem thông báo</button>
+    </p>
   </footer>
+
+  <!-- CỬA SỔ THÔNG BÁO GIỚI THIỆU TRANG WEB TRÊN TRANG CHỦ -->
+  <div id="qa-home-notice" class="qa-notice-backdrop" role="dialog" aria-modal="true" aria-labelledby="qa-notice-heading" hidden>
+    <div class="qa-notice-card">
+      <div class="qa-notice-head">
+        <div>
+          <span class="qa-notice-badge">🔔 THÔNG BÁO TRANG CHỦ</span>
+          <h2 id="qa-notice-heading" class="qa-notice-title">Chào mừng đến với Q&amp;A RUBIK 🧊</h2>
+        </div>
+        <button type="button" id="qa-notice-close" class="qa-notice-close" aria-label="Tắt thông báo">✕</button>
+      </div>
+
+      <div class="qa-notice-body">
+        <p class="qa-notice-intro">
+          Chào bạn! <strong>qarubik.id.vn</strong> là nền tảng luyện tập Speedcubing miễn phí dành cho cộng đồng yêu Rubik:
+        </p>
+
+        <ul class="qa-notice-list">
+          <li>📚 <strong>Full các công thức CFOP</strong> (F2L, OLL, PLL) kèm sơ đồ &amp; phân màu <strong>FingerTrick</strong>.</li>
+          <li>⚡ <strong>Ôn công thức &amp; Timer WCA</strong> tự động tính kỷ lục (Best), Ao5 và lưu tiến độ học.</li>
+          <li>🧊 <strong>Rubik 3D tương tác</strong> vuốt trực tiếp bằng tay &amp; mô phỏng từng bước xoay.</li>
+        </ul>
+
+        <p class="qa-notice-owner">
+          Chủ website: <strong>Đinh Quốc Anh</strong> • TikTok: <a href="https://www.tiktok.com/@qarubik" target="_blank" rel="noopener noreferrer" class="qa-tiktok-link">@qarubik ↗</a>
+        </p>
+      </div>
+
+      <div class="qa-notice-actions">
+        <button type="button" id="qa-notice-hide-24h" class="qa-btn-24h">Ẩn thông báo trong 24h</button>
+        <button type="button" id="qa-notice-dismiss" class="qa-btn-dismiss">Tắt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Điều khiển hiển thị thông báo trang chủ & lưu trạng thái ẩn trong 24 giờ
+    (function () {
+      const STORAGE_KEY = "qa_rubik_home_notice_hide_until";
+      const HIDE_DURATION_MS = 24 * 60 * 60 * 1000;
+
+      const backdrop = document.getElementById("qa-home-notice");
+      const closeBtn = document.getElementById("qa-notice-close");
+      const dismissBtn = document.getElementById("qa-notice-dismiss");
+      const hide24hBtn = document.getElementById("qa-notice-hide-24h");
+      const reopenBtn = document.getElementById("qa-reopen-notice");
+
+      if (!backdrop) return;
+
+      function openNotice() {
+        backdrop.hidden = false;
+      }
+
+      function closeNotice() {
+        backdrop.hidden = true;
+      }
+
+      function hideNoticeFor24Hours() {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(Date.now() + HIDE_DURATION_MS));
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt hạn chế bộ nhớ cục bộ
+        }
+        closeNotice();
+      }
+
+      function shouldAutoShowNotice() {
+        try {
+          const hideUntil = Number(localStorage.getItem(STORAGE_KEY) || "0");
+          return !Number.isFinite(hideUntil) || Date.now() >= hideUntil;
+        } catch (err) {
+          return true;
+        }
+      }
+
+      if (shouldAutoShowNotice()) {
+        openNotice();
+      }
+
+      closeBtn.addEventListener("click", closeNotice);
+      dismissBtn.addEventListener("click", closeNotice);
+      hide24hBtn.addEventListener("click", hideNoticeFor24Hours);
+
+      if (reopenBtn) {
+        reopenBtn.addEventListener("click", openNotice);
+      }
+
+      // Bấm ra vùng nền mờ bên ngoài hộp thoại để tắt nhanh
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) {
+          closeNotice();
+        }
+      });
+
+      // Nhấn phím Esc để tắt nhanh
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !backdrop.hidden) {
+          closeNotice();
+        }
+      });
+    })();
+  </script>
 
   <script src="js/formulas.js"></script>
   <script src="js/custom-notes.js"></script>

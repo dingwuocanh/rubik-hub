@@ -139,6 +139,184 @@ function normalizeSearchText(str) {
     .trim();
 }
 
+// =========================================================================
+// HỆ THỐNG PHÂN MÀU & GỢI Ý FINGERTRICK CHO TỪNG KÝ HIỆU XOAY
+// =========================================================================
+const FT_STORAGE_KEY = "qa_rubik_fingertrick_enabled";
+let fingerTrickEnabled = localStorage.getItem(FT_STORAGE_KEY) !== "false";
+
+function classifyFingerTrick(token) {
+  const m = token.match(/^([UDLRFB]w?|[udlrfbMESxyz])(['2])?$/);
+  if (!m) {
+    return { cls: "ft-basic", tip: `${token}: Xoay chuẩn theo nhịp công thức.` };
+  }
+
+  const base = m[1];
+  const mod = m[2] || "";
+
+  // 1. Xoay 2 tầng (Wide) & Đảo cả khối (x, y, z) -> Màu tím
+  if (/^[udlrfb]$/.test(base) || base.endsWith("w")) {
+    return {
+      cls: "ft-wide",
+      tip: `${token}: Xoay rộng 2 tầng cùng lúc — giữ chắc ngón cái làm trụ để không bị kẹt khối.`
+    };
+  }
+  if (base === "x" || base === "y" || base === "z") {
+    return {
+      cls: "ft-wide",
+      tip: `${token}: Đảo hướng toàn bộ khối (Regrip nhanh trước hoặc sau cụm công thức).`
+    };
+  }
+
+  // 2. Búng kép 2 ngón (U2, M2) & Tầng giữa (M, E, S) -> Màu vàng
+  if (token === "U2") {
+    return {
+      cls: "ft-flick",
+      tip: "U2: Double flick — búng liên tiếp ngón trỏ + ngón giữa (trái hoặc phải) trong 1 nhịp."
+    };
+  }
+  if (token === "M2") {
+    return {
+      cls: "ft-flick",
+      tip: "M2: Double flick tầng giữa — gạt liên tiếp ngón áp út + ngón giữa từ dưới lên."
+    };
+  }
+  if (base === "M") {
+    const detail = mod === "'"
+      ? "M': Ngón trỏ (hoặc ngón giữa) đẩy mặt sau tầng giữa từ trên xuống."
+      : "M: Ngón áp út đẩy tầng giữa từ mặt đáy lên.";
+    return { cls: "ft-flick", tip: detail };
+  }
+  if (base === "E" || base === "S") {
+    return {
+      cls: "ft-flick",
+      tip: `${token}: Xoay tầng giữa — dùng ngón áp út hoặc ngón trỏ đẩy dứt khoát.`
+    };
+  }
+
+  // 3. Mặt trước (F, F') & Mặt đáy (D, D') dùng ngón cái / áp út -> Màu cam
+  if (base === "F") {
+    if (mod === "'") {
+      return {
+        cls: "ft-thumb",
+        tip: "F': Ngón cái tay phải đẩy từ dưới lên (hoặc ngón trỏ trái kéo xuống)."
+      };
+    }
+    if (mod === "2") {
+      return {
+        cls: "ft-thumb",
+        tip: "F2: Búng kép ngón trỏ phải mặt trước (hoặc kết hợp ngón cái + trỏ)."
+      };
+    }
+    return {
+      cls: "ft-thumb",
+      tip: "F: Ngón trỏ tay phải bấm từ trên xuống (hoặc ngón cái trái đẩy lên)."
+    };
+  }
+  if (base === "D") {
+    if (mod === "'") {
+      return {
+        cls: "ft-thumb",
+        tip: "D': Ngón áp út tay trái gạt mặt đáy sang phải."
+      };
+    }
+    if (mod === "2") {
+      return {
+        cls: "ft-thumb",
+        tip: "D2: Búng kép ngón áp út + ngón út ở mặt đáy."
+      };
+    }
+    return {
+      cls: "ft-thumb",
+      tip: "D: Ngón áp út tay phải kéo mặt đáy sang trái."
+    };
+  }
+
+  // 4. Các nước cơ bản giữ nhịp chính (R, L, U, U', B) -> Màu xanh ngọc dịu mắt
+  const basicTips = {
+    "R": "R: Cổ tay phải xoay lên (giữ ngón cái ở mặt trước làm trụ).",
+    "R'": "R': Cổ tay phải xoay xuống (Home grip chuẩn).",
+    "R2": "R2: Xoay nửa vòng cổ tay phải dứt khoát.",
+    "L": "L: Cổ tay trái xoay xuống.",
+    "L'": "L': Cổ tay trái xoay lên.",
+    "L2": "L2: Xoay nửa vòng cổ tay trái.",
+    "U": "U: Ngón trỏ tay phải búng mặt trên sang trái.",
+    "U'": "U': Ngón trỏ tay trái búng sang phải (hoặc ngón trỏ phải đẩy Push).",
+    "B": "B: Ngón áp út phải gạt mặt sau.",
+    "B'": "B': Ngón áp út trái gạt mặt sau.",
+    "B2": "B2: Búng kép ngón áp út + út mặt sau."
+  };
+
+  return {
+    cls: "ft-basic",
+    tip: basicTips[token] || `${token}: Thao tác cổ tay / ngón trỏ cơ bản.`
+  };
+}
+
+function formatAlgorithmHTML(algo) {
+  if (!fingerTrickEnabled) {
+    return algo;
+  }
+
+  // Tách giữ nguyên dấu ngoặc đơn ( ) và khoảng trắng để nhìn rõ từng cụm trigger
+  const parts = algo.split(/(\s+|\(|\))/);
+  return parts
+    .map((part) => {
+      if (!part) return "";
+      if (/^\s+$/.test(part)) return part;
+      if (part === "(" || part === ")") {
+        return `<span class="ft-paren">${part}</span>`;
+      }
+      const info = classifyFingerTrick(part);
+      const safeTip = info.tip.replace(/"/g, "&quot;");
+      return `<span class="ft-move ${info.cls}" data-tip="${safeTip}" title="${safeTip}">${part}</span>`;
+    })
+    .join("");
+}
+
+function initFingerTrickBar() {
+  const toolbarEl = document.querySelector(".toolbar");
+  if (!toolbarEl || document.getElementById("ft-bar")) return;
+
+  const bar = document.createElement("section");
+  bar.id = "ft-bar";
+  bar.className = "ft-bar";
+  bar.setAttribute("aria-label", "Chú thích màu FingerTrick");
+  bar.innerHTML = `
+    <button type="button" id="ft-toggle-btn" class="ft-toggle-btn ${fingerTrickEnabled ? "active" : ""}">
+      🎨 Phân màu FingerTrick: <strong id="ft-toggle-state">${fingerTrickEnabled ? "BẬT" : "TẮT"}</strong>
+    </button>
+
+    <div id="ft-legend" class="ft-legend ${fingerTrickEnabled ? "" : "hidden"}">
+      <span class="ft-legend-item"><span class="ft-dot ft-dot-basic"></span>R, L, U, U' (Trỏ &amp; cổ tay)</span>
+      <span class="ft-legend-item"><span class="ft-dot ft-dot-flick"></span>U2, M, M2 (Búng kép / giữa)</span>
+      <span class="ft-legend-item"><span class="ft-dot ft-dot-thumb"></span>F, F', D, D' (Ngón cái / áp út)</span>
+      <span class="ft-legend-item"><span class="ft-dot ft-dot-wide"></span>r, u, f, x, y (2 tầng / đảo khối)</span>
+    </div>
+
+    <div id="ft-tip-readout" class="ft-tip-readout ${fingerTrickEnabled ? "" : "hidden"}">
+      <span>💡 Chạm hoặc di chuột vào bất kỳ ký hiệu nào trên thẻ để xem cách bấm ngón tay.</span>
+    </div>
+  `;
+
+  toolbarEl.insertAdjacentElement("afterend", bar);
+
+  const toggleBtn = document.getElementById("ft-toggle-btn");
+  const toggleState = document.getElementById("ft-toggle-state");
+  const legendEl = document.getElementById("ft-legend");
+  const tipReadoutEl = document.getElementById("ft-tip-readout");
+
+  toggleBtn.addEventListener("click", () => {
+    fingerTrickEnabled = !fingerTrickEnabled;
+    localStorage.setItem(FT_STORAGE_KEY, String(fingerTrickEnabled));
+    toggleBtn.classList.toggle("active", fingerTrickEnabled);
+    toggleState.textContent = fingerTrickEnabled ? "BẬT" : "TẮT";
+    legendEl.classList.toggle("hidden", !fingerTrickEnabled);
+    tipReadoutEl.classList.toggle("hidden", !fingerTrickEnabled);
+    renderFormulas();
+  });
+}
+
 // 2. BỘ MÔ PHỎNG & VẼ SƠ ĐỒ MẶT RUBIK TỰ ĐỘNG TỪ CÔNG THỨC
 function buildCubeStateFromInverse(algo, category) {
   const cube = {
@@ -481,14 +659,14 @@ function renderFormulas() {
           </div>
 
           <h2 class="case-name">${item.name}</h2>
-          <p class="algorithm">${item.algo}</p>
+          <p class="algorithm">${formatAlgorithmHTML(item.algo)}</p>
         </article>
       `;
     })
     .join("");
 }
 
-// 5. BẮT SỰ KIỆN LỌC, TÌM KIẾM, SAO CHÉP VÀ ĐÁNH DẤU ĐÃ THUỘC
+// 5. BẮT SỰ KIỆN LỌC, TÌM KIẾM, SAO CHÉP, ĐÁNH DẤU ĐÃ THUỘC & GỢI Ý FINGERTRICK
 filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterBtns.forEach((b) => b.classList.remove("active"));
@@ -500,7 +678,34 @@ filterBtns.forEach((btn) => {
 
 searchInput.addEventListener("input", renderFormulas);
 
+function showFingerTrickTip(moveEl) {
+  const tipReadoutEl = document.getElementById("ft-tip-readout");
+  if (!tipReadoutEl || !moveEl) return;
+  const tipText = moveEl.dataset.tip || "";
+  const colonIdx = tipText.indexOf(":");
+  if (colonIdx !== -1) {
+    const moveName = tipText.slice(0, colonIdx);
+    const desc = tipText.slice(colonIdx + 1);
+    tipReadoutEl.innerHTML = `<span>👆 <strong>${moveName}</strong>:${desc}</span>`;
+  } else {
+    tipReadoutEl.innerHTML = `<span>👆 ${tipText}</span>`;
+  }
+}
+
+gridEl.addEventListener("mouseover", (e) => {
+  const moveEl = e.target.closest(".ft-move");
+  if (moveEl) {
+    showFingerTrickTip(moveEl);
+  }
+});
+
 gridEl.addEventListener("click", (e) => {
+  const moveEl = e.target.closest(".ft-move");
+  if (moveEl) {
+    showFingerTrickTip(moveEl);
+    return;
+  }
+
   const copyBtn = e.target.closest(".copy-btn");
   if (copyBtn) {
     navigator.clipboard.writeText(copyBtn.dataset.algo);
@@ -524,5 +729,6 @@ gridEl.addEventListener("click", (e) => {
 });
 
 // Khởi chạy
+initFingerTrickBar();
 updateCounters();
 renderFormulas();
